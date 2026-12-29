@@ -252,6 +252,9 @@
       document.getElementById('tabBacheca').classList.toggle('active', tab === 'bacheca');
       document.getElementById('secAtleti').classList.toggle('hidden', tab !== 'atleti');
       document.getElementById('secBacheca').classList.toggle('hidden', tab !== 'bacheca');
+      if (appData.utente.ruolo !== 'GENITORE' || appData.atleti.length > 1) {
+        document.getElementById('filterBar').classList.toggle('hidden', tab !== 'atleti');
+      }
     }
 
     function formattaContattoTel(nome, tel) {
