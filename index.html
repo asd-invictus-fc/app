@@ -11,6 +11,12 @@
   <link rel="apple-touch-icon" href="icona_app.png">
   <link rel="icon" type="image/png" href="logo_invictus.png">
   <link rel="manifest" href="manifest.json">
+      .athlete-identity { display: flex; align-items: center; gap: 10px; }
+    .athlete-photo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); flex-shrink: 0; background: #e5e7eb; }
+    .athlete-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--dark); color: var(--primary); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .doc-link { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-weight: 600; padding: 3px 8px; border-radius: 5px; font-size: 0.78rem; background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; margin-top: 2px; }
+    .doc-link:hover { background: #e5e7eb; }
+    a.badge { text-decoration: none; cursor: pointer; }
   <style>
     :root { --primary: #ff6600; --dark: #141414; --card: #ffffff; --bg: #f3f4f6; --text: #1f2937; --muted: #6b7280; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -249,7 +255,7 @@
              '</div>';
     }
 
-    function renderAtleti() {
+        function renderAtleti() {
       const q = document.getElementById('searchInput').value.toLowerCase();
       const y = document.getElementById('yearFilter').value;
       const c = document.getElementById('certFilter').value;
@@ -270,12 +276,30 @@
       }
 
       container.innerHTML = filtrati.map(a => {
-        let certBadge = '<span class="badge b-ok">Cert. OK (' + a.scadenzaCertificato + ')</span>';
+        // Stato e link Certificato Medico
+        let certClass = 'b-ok';
+        let certText = 'Cert. OK (' + a.scadenzaCertificato + ')';
         if (a.giorniScadenza <= 0) {
-          certBadge = '<span class="badge b-exp">Cert. SCADUTO (' + a.scadenzaCertificato + ')</span>';
+          certClass = 'b-exp';
+          certText = 'Cert. SCADUTO (' + a.scadenzaCertificato + ')';
         } else if (a.giorniScadenza <= 30) {
-          certBadge = '<span class="badge b-warn">Scade tra ' + a.giorniScadenza + ' gg (' + a.scadenzaCertificato + ')</span>';
+          certClass = 'b-warn';
+          certText = 'Scade tra ' + a.giorniScadenza + ' gg (' + a.scadenzaCertificato + ')';
         }
+        const certBadge = a.urlCertificato
+          ? '<a href="' + a.urlCertificato + '" target="_blank" class="badge ' + certClass + '">📄 ' + certText + '</a>'
+          : '<span class="badge ' + certClass + '">' + certText + '</span>';
+
+        // Link Documento Identità
+        const docHtml = a.urlDocumento
+          ? '<a href="' + a.urlDocumento + '" target="_blank" class="doc-link">🪪 ' + (a.documento || 'Apri Documento') + '</a>'
+          : (a.documento || '-');
+
+        // Foto o Iniziali
+        const iniziali = a.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
+        const avatarHtml = a.urlFoto
+          ? '<img src="' + a.urlFoto + '" class="athlete-photo" alt="' + a.nome + '">'
+          : '<div class="athlete-avatar">' + iniziali + '</div>';
 
         let muteHtml = '';
         if (a.magliaNeroArancio) muteHtml += '<span class="muta-tag m-na">Invictus Nero/Arancio: #' + a.magliaNeroArancio + '</span>';
@@ -284,20 +308,23 @@
 
         return '<div class="card">' +
                  '<div class="card-header">' +
-                   '<h3 class="card-title">' + a.nome + '</h3>' +
+                   '' +
+                     avatarHtml +
+                     '<div>' +
+                       '<h3 class="card-title">' + a.nome + '</h3>' +
+                       '<div style="font-size:0.78rem; color:var(--muted);">Nato il ' + a.dataNascita + ' • CF: ' + a.codiceFiscale + '</div>' +
+                     '</div>' +
+                   '</div>' +
                    '<div class="badges">' +
                      (a.altraSede ? '<span class="badge b-sede">Altra Sede</span>' : '') +
                      '<span class="badge b-year">' + a.annata + '</span>' +
                      certBadge +
                    '</div>' +
                  '</div>' +
-                 '<div style="font-size:0.82rem; color:var(--muted);">' +
-                   'Nato il ' + a.dataNascita + ' a ' + a.luogoNascita + ' • CF: ' + a.codiceFiscale +
-                 '</div>' +
                  (muteHtml ? '<div class="mute-box">' + muteHtml + '</div>' : '') +
                  '<div class="grid-info">' +
                    '<div><span class="info-label">Tesseramento FIGC:</span><br><strong>' + a.statoTesseramento + '</strong> (Matr. ' + (a.matricola || '-') + ' / Tess. ' + (a.tessera || '-') + ')</div>' +
-                   '<div><span class="info-label">Documento:</span><br>' + (a.documento || '-') + '</div>' +
+                   '<div><span class="info-label">Documento Identità:</span><br>' + docHtml + '</div>' +
                    '<div><span class="info-label">Residenza:</span><br>' + (a.indirizzo || '-') + '</div>' +
                    '<div><span class="info-label">Contatti Atleta:</span>' + formattaContattoTel(a.telefono, a.telefono) + '</div>' +
                    '<div><span class="info-label">Genitore/Tutore 1:</span>' + formattaContattoTel(a.genitore1, a.telGen1) + '</div>' +
