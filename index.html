@@ -112,6 +112,9 @@
           <option value="SCADUTO">Scaduti / In scadenza (30gg)</option>
         </select>
       </div>
+            <div id="staffFilterBar" class="filters hidden">
+        <input type="text" id="searchStaffInput" placeholder="Cerca nome, ruolo o squadra dello staff..." oninput="renderStaff()">
+      </div>
     </div>
     <div id="secAtleti"><div id="listaAtleti"></div></div>
     <div id="secStaff" class="hidden"><div id="listaStaff"></div></div>
@@ -212,16 +215,18 @@
       renderBacheca();
     }
 
-    function cambiaTab(tab) {
+        function cambiaTab(tab) {
       document.getElementById('tabAtleti').classList.toggle('active', tab === 'atleti');
       document.getElementById('tabStaff').classList.toggle('active', tab === 'staff');
       document.getElementById('tabBacheca').classList.toggle('active', tab === 'bacheca');
       document.getElementById('secAtleti').classList.toggle('hidden', tab !== 'atleti');
       document.getElementById('secStaff').classList.toggle('hidden', tab !== 'staff');
       document.getElementById('secBacheca').classList.toggle('hidden', tab !== 'bacheca');
+      
       if (appData.utente.ruolo !== 'GENITORE' || appData.atleti.length > 1) {
         document.getElementById('filterBar').classList.toggle('hidden', tab !== 'atleti');
       }
+      document.getElementById('staffFilterBar').classList.toggle('hidden', tab !== 'staff');
     }
 
     function formattaContattoTel(nome, tel) {
@@ -267,28 +272,28 @@
       }).join('');
     }
 
-    function renderStaff() {
+        function renderStaff() {
+      const q = (document.getElementById('searchStaffInput').value || '').toLowerCase();
       const container = document.getElementById('listaStaff');
-      const lista = appData.staff || [];
-      if (lista.length === 0) {
-        container.innerHTML = '<p style="text-align:center; color:var(--muted);">Nessun membro dello staff trovato.</p>';
+      const filtrati = (appData.staff || []).filter(s => {
+        return s.nome.toLowerCase().includes(q) ||
+               (s.ruolo && s.ruolo.toLowerCase().includes(q)) ||
+               (s.squadra && s.squadra.toLowerCase().includes(q));
+      });
+      
+      document.getElementById('countStaff').textContent = filtrati.length;
+
+      if (filtrati.length === 0) {
+        container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun membro dello staff trovato.' + lt + '/p>';
         return;
       }
-      container.innerHTML = lista.map(s => {
+      
+      container.innerHTML = filtrati.map(s => {
         const iniziali = s.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
         const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
-        const docsHtml = (s.documenti && s.documenti.length > 0)
-          ? s.documenti.map(d => lt + 'a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + lt + '/a>').join('')
-          : (s.documento || '-');
+        const docsHtml = (s.documenti && s.documenti.length > 0) ? s.documenti.map(d => lt + 'a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + lt + '/a>').join('') : (s.documento || '-');
         const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' + lt + 'div style="font-size:0.78rem; color:var(--muted);">' + (s.ruolo || 'STAFF') + (s.squadra ? ' • Squadra: ' + s.squadra : '') + lt + '/div>' + lt + '/div>' + lt + '/div>';
-        return lt + 'div class="card">' +
-                 lt + 'div class="card-header">' + bloccoIdentita + lt + 'span class="badge b-year">' + (s.ruolo || 'STAFF') + lt + '/span>' + lt + '/div>' +
-                 lt + 'div class="grid-info">' +
-                   lt + 'div>' + lt + 'span class="info-label">Contatto:' + lt + '/span>' + formattaContattoTel(s.telefono, s.telefono) + lt + '/div>' +
-                   lt + 'div>' + lt + 'span class="info-label">Email & CF:' + lt + '/span>' + lt + 'br>' + (s.email || '-') + lt + 'br>CF: ' + (s.codiceFiscale || '-') + lt + '/div>' +
-                   lt + 'div>' + lt + 'span class="info-label">Documenti Allegati:' + lt + '/span>' + lt + 'br>' + docsHtml + lt + '/div>' +
-                 lt + '/div>' +
-               lt + '/div>';
+        return lt + 'div class="card">' + lt + 'div class="card-header">' + bloccoIdentita + lt + 'span class="badge b-year">' + (s.ruolo || 'STAFF') + lt + '/span>' + lt + '/div>' + lt + 'div class="grid-info">' + lt + 'div>' + lt + 'span class="info-label">Contatto:' + lt + '/span>' + formattaContattoTel(s.telefono, s.telefono) + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Email & CF:' + lt + '/span>' + lt + 'br>' + (s.email || '-') + lt + 'br>CF: ' + (s.codiceFiscale || '-') + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Documenti Allegati:' + lt + '/span>' + lt + 'br>' + docsHtml + lt + '/div>' + lt + '/div>' + lt + '/div>';
       }).join('');
     }
 
