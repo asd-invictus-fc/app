@@ -31,6 +31,15 @@
     .btn:disabled { opacity: 0.6; }
 
     .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+        .sticky-controls {
+      position: sticky;
+      top: 58px;
+      z-index: 90;
+      background: var(--bg);
+      padding-top: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
     .user-bar { background: #fff; padding: 10px 15px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .role-badge { background: var(--dark); color: var(--primary); padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; }
     
@@ -106,18 +115,18 @@
     </div>
   </div>
 
-  <div id="viewApp" class="container hidden">
-    <div class="user-bar">
-      <div>Benvenuto, <strong id="userName"></strong></div>
-      <span id="userRole" class="role-badge"></span>
-    </div>
+   <div id="viewApp" class="container hidden">
+    <div class="sticky-controls">
+      <div class="user-bar">
+        <div>Benvenuto, <strong id="userName"></strong></div>
+        <span id="userRole" class="role-badge"></span>
+      </div>
 
-    <div class="tabs">
-      <button id="tabAtleti" class="tab active" onclick="cambiaTab('atleti')">Tesserati (<span id="countAtleti">0</span>)</button>
-      <button id="tabBacheca" class="tab" onclick="cambiaTab('bacheca')">Bacheca (<span id="countBacheca">0</span>)</button>
-    </div>
+      <div class="tabs">
+        <button id="tabAtleti" class="tab active" onclick="cambiaTab('atleti')">Tesserati (<span id="countAtleti">0</span>)</button>
+        <button id="tabBacheca" class="tab" onclick="cambiaTab('bacheca')">Bacheca (<span id="countBacheca">0</span>)</button>
+      </div>
 
-    <div id="secAtleti">
       <div id="filterBar" class="filters">
         <input type="text" id="searchInput" placeholder="Cerca cognome, nome o matricola..." oninput="renderAtleti()">
         <select id="yearFilter" onchange="renderAtleti()">
@@ -128,6 +137,9 @@
           <option value="SCADUTO">Scaduti / In scadenza (30gg)</option>
         </select>
       </div>
+    </div>
+
+    <div id="secAtleti">
       <div id="listaAtleti"></div>
     </div>
 
