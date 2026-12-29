@@ -303,7 +303,8 @@
         if (a.magliaAmaranto) muteHtml += '<span class="muta-tag m-am">Invictus Amaranto: #' + a.magliaAmaranto + '</span>';
         if (a.magliaSanMarco) muteHtml += '<span class="muta-tag m-sm">San Marco Bianco/Azzurro: #' + a.magliaSanMarco + '</span>';
 
-        const bloccoIdentita = '' + avatarHtml + '<div><h3 class="card-title">' + a.nome + '</h3><div style="font-size:0.78rem; color:var(--muted);">Nato il ' + a.dataNascita + ' • CF: ' + a.codiceFiscale + '</div></div></div>';
+        const tagAperto = '';
+const bloccoIdentita = tagAperto + avatarHtml + '<div><h3 class="card-title">' + a.nome + '</h3><div style="font-size:0.78rem; color:var(--muted);">Nato il ' + a.dataNascita + ' • CF: ' + a.codiceFiscale + '</div></div></div>';
         const bloccoBadge = '<div class="badges">' + (a.altraSede ? '<span class="badge b-sede">Altra Sede</span>' : '') + '<span class="badge b-year">' + a.annata + '</span>' + certBadge + '</div>';
 
         return '<div class="card">' +
