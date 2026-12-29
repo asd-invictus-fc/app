@@ -255,7 +255,7 @@
              '</div>';
     }
 
-    function renderAtleti() {
+       function renderAtleti() {
       const q = document.getElementById('searchInput').value.toLowerCase();
       const y = document.getElementById('yearFilter').value;
       const c = document.getElementById('certFilter').value;
@@ -275,6 +275,8 @@
         return;
       }
 
+      const lt = String.fromCharCode(60);
+
       container.innerHTML = filtrati.map(a => {
         let certClass = 'b-ok';
         let certText = 'Cert. OK (' + a.scadenzaCertificato + ')';
@@ -286,42 +288,40 @@
           certText = 'Scade tra ' + a.giorniScadenza + ' gg (' + a.scadenzaCertificato + ')';
         }
         const certBadge = a.urlCertificato
-          ? '<a href="' + a.urlCertificato + '" target="_blank" class="badge ' + certClass + '">📄 ' + certText + '</a>'
-          : '<span class="badge ' + certClass + '">' + certText + '</span>';
+          ? lt + 'a href="' + a.urlCertificato + '" target="_blank" class="badge ' + certClass + '">📄 ' + certText + lt + '/a>'
+          : lt + 'span class="badge ' + certClass + '">' + certText + lt + '/span>';
 
         const docHtml = a.urlDocumento
-          ? '<a href="' + a.urlDocumento + '" target="_blank" class="doc-link">🪪 ' + (a.documento || 'Apri Documento') + '</a>'
+          ? lt + 'a href="' + a.urlDocumento + '" target="_blank" class="doc-link">🪪 ' + (a.documento || 'Apri Documento') + lt + '/a>'
           : (a.documento || '-');
 
         const iniziali = a.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
         const avatarHtml = a.urlFoto
-          ? '<img src="' + a.urlFoto + '" class="athlete-photo" alt="">'
-          : '<div class="athlete-avatar">' + iniziali + '</div>';
+          ? lt + 'img src="' + a.urlFoto + '" class="athlete-photo" alt="">'
+          : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
 
         let muteHtml = '';
-        if (a.magliaNeroArancio) muteHtml += '<span class="muta-tag m-na">Invictus Nero/Arancio: #' + a.magliaNeroArancio + '</span>';
-        if (a.magliaAmaranto) muteHtml += '<span class="muta-tag m-am">Invictus Amaranto: #' + a.magliaAmaranto + '</span>';
-        if (a.magliaSanMarco) muteHtml += '<span class="muta-tag m-sm">San Marco Bianco/Azzurro: #' + a.magliaSanMarco + '</span>';
+        if (a.magliaNeroArancio) muteHtml += lt + 'span class="muta-tag m-na">Invictus Nero/Arancio: #' + a.magliaNeroArancio + lt + '/span>';
+        if (a.magliaAmaranto) muteHtml += lt + 'span class="muta-tag m-am">Invictus Amaranto: #' + a.magliaAmaranto + lt + '/span>';
+        if (a.magliaSanMarco) muteHtml += lt + 'span class="muta-tag m-sm">San Marco Bianco/Azzurro: #' + a.magliaSanMarco + lt + '/span>';
 
-        const tagAperto = '';
-const bloccoIdentita = tagAperto + avatarHtml + '<div><h3 class="card-title">' + a.nome + '</h3><div style="font-size:0.78rem; color:var(--muted);">Nato il ' + a.dataNascita + ' • CF: ' + a.codiceFiscale + '</div></div></div>';
-        const bloccoBadge = '<div class="badges">' + (a.altraSede ? '<span class="badge b-sede">Altra Sede</span>' : '') + '<span class="badge b-year">' + a.annata + '</span>' + certBadge + '</div>';
+        const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + a.nome + lt + '/h3>' + lt + 'div style="font-size:0.78rem; color:var(--muted);">Nato il ' + a.dataNascita + ' • CF: ' + a.codiceFiscale + lt + '/div>' + lt + '/div>' + lt + '/div>';
+        const bloccoBadge = lt + 'div class="badges">' + (a.altraSede ? lt + 'span class="badge b-sede">Altra Sede' + lt + '/span>' : '') + lt + 'span class="badge b-year">' + a.annata + lt + '/span>' + certBadge + lt + '/div>';
 
-        return '<div class="card">' +
-                 '<div class="card-header">' + bloccoIdentita + bloccoBadge + '</div>' +
-                 (muteHtml ? '<div class="mute-box">' + muteHtml + '</div>' : '') +
-                 '<div class="grid-info">' +
-                   '<div><span class="info-label">Tesseramento FIGC:</span><br><strong>' + a.statoTesseramento + '</strong> (Matr. ' + (a.matricola || '-') + ' / Tess. ' + (a.tessera || '-') + ')</div>' +
-                   '<div><span class="info-label">Documento Identità:</span><br>' + docHtml + '</div>' +
-                   '<div><span class="info-label">Residenza:</span><br>' + (a.indirizzo || '-') + '</div>' +
-                   '<div><span class="info-label">Contatti Atleta:</span>' + formattaContattoTel(a.telefono, a.telefono) + '</div>' +
-                   '<div><span class="info-label">Genitore/Tutore 1:</span>' + formattaContattoTel(a.genitore1, a.telGen1) + '</div>' +
-                   '<div><span class="info-label">Genitore/Tutore 2:</span>' + formattaContattoTel(a.genitore2, a.telGen2) + '</div>' +
-                 '</div>' +
-               '</div>';
+        return lt + 'div class="card">' +
+                 lt + 'div class="card-header">' + bloccoIdentita + bloccoBadge + lt + '/div>' +
+                 (muteHtml ? lt + 'div class="mute-box">' + muteHtml + lt + '/div>' : '') +
+                 lt + 'div class="grid-info">' +
+                   lt + 'div>' + lt + 'span class="info-label">Tesseramento FIGC:' + lt + '/span>' + lt + 'br>' + lt + 'strong>' + a.statoTesseramento + lt + '/strong> (Matr. ' + (a.matricola || '-') + ' / Tess. ' + (a.tessera || '-') + ')' + lt + '/div>' +
+                   lt + 'div>' + lt + 'span class="info-label">Documento Identità:' + lt + '/span>' + lt + 'br>' + docHtml + lt + '/div>' +
+                   lt + 'div>' + lt + 'span class="info-label">Residenza:' + lt + '/span>' + lt + 'br>' + (a.indirizzo || '-') + lt + '/div>' +
+                   lt + 'div>' + lt + 'span class="info-label">Contatti Atleta:' + lt + '/span>' + formattaContattoTel(a.telefono, a.telefono) + lt + '/div>' +
+                   lt + 'div>' + lt + 'span class="info-label">Genitore/Tutore 1:' + lt + '/span>' + formattaContattoTel(a.genitore1, a.telGen1) + lt + '/div>' +
+                   lt + 'div>' + lt + 'span class="info-label">Genitore/Tutore 2:' + lt + '/span>' + formattaContattoTel(a.genitore2, a.telGen2) + lt + '/div>' +
+                 lt + '/div>' +
+               lt + '/div>';
       }).join('');
     }
-
     function renderBacheca() {
       const container = document.getElementById('listaBacheca');
       if (appData.bacheca.length === 0) {
