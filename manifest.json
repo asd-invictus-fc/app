@@ -1,3 +1,11 @@
+{
+  "name": "A.S.D. Invictus FC",
+  "short_name": "Invictus FC",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "icona_app.png",
@@ -12,3 +20,4 @@
       "purpose": "maskable"
     }
   ]
+}
