@@ -248,6 +248,14 @@
       return lt + 'div>' + intestazione + lt + '/div>' + lt + 'div class="quick-actions">' + lt + 'a href="tel:' + numPulito + '" class="act-btn act-call">📞 Chiama' + lt + '/a>' + lt + 'a href="whatsapp://send?phone=' + waNum + '" class="act-btn act-wa">💬 WhatsApp' + lt + '/a>' + lt + '/div>';
     }
 
+        function svuotaRicerca(inputId, btnId, callback) {
+      const inp = document.getElementById(inputId);
+      inp.value = '';
+      document.getElementById(btnId).classList.add('hidden');
+      callback();
+      inp.focus();
+    }
+
     function renderAtleti() {
       const q = document.getElementById('searchInput').value.toLowerCase();
             document.getElementById('clearSearchAtleti').classList.toggle('hidden', !q);
