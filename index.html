@@ -71,6 +71,10 @@
     .btn-del { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 5px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
     .hidden { display: none !important; }
     .error { color: #dc2626; font-size: 0.85rem; margin-top: 8px; }
+        .search-wrap { position: relative; flex: 1; min-width: 140px; display: flex; align-items: center; }
+    .search-wrap input { width: 100%; padding-right: 32px; }
+    .clear-btn { position: absolute; right: 8px; background: #e5e7eb; color: #374151; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .clear-btn:hover { background: #d1d5db; }
   </style>
 </head>
 <body>
@@ -104,16 +108,22 @@
         <button id="tabStaff" class="tab hidden" onclick="cambiaTab('staff')">Staff (<span id="countStaff">0</span>)</button>
         <button id="tabBacheca" class="tab" onclick="cambiaTab('bacheca')">Bacheca (<span id="countBacheca">0</span>)</button>
       </div>
-      <div id="filterBar" class="filters">
-        <input type="search" id="searchInput" placeholder="Cerca cognome, nome o matricola..." oninput="renderAtleti()">
+            <div id="filterBar" class="filters">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Cerca cognome, nome o matricola..." oninput="renderAtleti()">
+          <button type="button" id="clearSearchAtleti" class="clear-btn hidden" onclick="svuotaRicerca('searchInput', 'clearSearchAtleti', renderAtleti)">✕</button>
+        </div>
         <select id="yearFilter" onchange="renderAtleti()"><option value="">Tutte le annate</option></select>
         <select id="certFilter" onchange="renderAtleti()">
           <option value="">Tutti i certificati</option>
           <option value="SCADUTO">Scaduti / In scadenza (30gg)</option>
         </select>
       </div>
-            <div id="staffFilterBar" class="filters hidden">
-        <input type="search" id="searchStaffInput" placeholder="Cerca nome, ruolo o squadra dello staff..." oninput="renderStaff()">
+      <div id="staffFilterBar" class="filters hidden">
+        <div class="search-wrap">
+          <input type="text" id="searchStaffInput" placeholder="Cerca nome, ruolo o squadra dello staff..." oninput="renderStaff()">
+          <button type="button" id="clearSearchStaff" class="clear-btn hidden" onclick="svuotaRicerca('searchStaffInput', 'clearSearchStaff', renderStaff)">✕</button>
+        </div>
       </div>
     </div>
     <div id="secAtleti"><div id="listaAtleti"></div></div>
@@ -240,6 +250,7 @@
 
     function renderAtleti() {
       const q = document.getElementById('searchInput').value.toLowerCase();
+            document.getElementById('clearSearchAtleti').classList.toggle('hidden', !q);
       const y = document.getElementById('yearFilter').value;
       const c = document.getElementById('certFilter').value;
       const container = document.getElementById('listaAtleti');
@@ -274,6 +285,7 @@
 
         function renderStaff() {
       const q = (document.getElementById('searchStaffInput').value || '').toLowerCase();
+                document.getElementById('clearSearchStaff').classList.toggle('hidden', !q);
       const container = document.getElementById('listaStaff');
       const filtrati = (appData.staff || []).filter(s => {
         return s.nome.toLowerCase().includes(q) ||
