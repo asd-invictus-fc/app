@@ -105,7 +105,7 @@
         <button id="tabBacheca" class="tab" onclick="cambiaTab('bacheca')">Bacheca (<span id="countBacheca">0</span>)</button>
       </div>
       <div id="filterBar" class="filters">
-        <input type="text" id="searchInput" placeholder="Cerca cognome, nome o matricola..." oninput="renderAtleti()">
+        <input type="search" id="searchInput" placeholder="Cerca cognome, nome o matricola..." oninput="renderAtleti()">
         <select id="yearFilter" onchange="renderAtleti()"><option value="">Tutte le annate</option></select>
         <select id="certFilter" onchange="renderAtleti()">
           <option value="">Tutti i certificati</option>
@@ -113,7 +113,7 @@
         </select>
       </div>
             <div id="staffFilterBar" class="filters hidden">
-        <input type="text" id="searchStaffInput" placeholder="Cerca nome, ruolo o squadra dello staff..." oninput="renderStaff()">
+        <input type="search" id="searchStaffInput" placeholder="Cerca nome, ruolo o squadra dello staff..." oninput="renderStaff()">
       </div>
     </div>
     <div id="secAtleti"><div id="listaAtleti"></div></div>
