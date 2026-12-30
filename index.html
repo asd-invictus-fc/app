@@ -409,6 +409,10 @@
         const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
         const docsHtml = (s.documenti && s.documenti.length > 0) ? s.documenti.map(d => lt + 'a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + lt + '/a>').join('') : (s.documento || '-');
         const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' + lt + 'div style="font-size:0.78rem; color:var(--muted);">' + (s.ruolo || 'STAFF') + (s.squadra ? ' • Squadra: ' + s.squadra : '') + lt + '/div>' + lt + '/div>' + lt + '/div>';
+        return lt + 'div class="card">' + lt + 'div class="card-header">' + bloccoIdentita + lt + 'span class="badge b-year">' + (s.ruolo || 'STAFF') + lt + '/span>' + lt + '/div>' + lt + 'div class="grid-info">' + lt + 'div>' + lt + 'span class="info-label">Contatto:' + lt + '/span>' + formattaContattoTel(s.telefono, s.telefono) + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Email & CF:' + lt + '/span>' + lt + 'br>' + (s.email || '-') + lt + 'br>CF: ' + (s.codiceFiscale || '-') + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Documenti Allegati:' + lt + '/span>' + lt + 'br>' + docsHtml + lt + '/div>' + lt + '/div>' + lt + '/div>';
+      }).join('');
+    }
+
     function renderBacheca() {
       const container = document.getElementById('listaBacheca');
       if (appData.bacheca.length === 0) {
