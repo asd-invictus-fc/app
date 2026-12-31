@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>A.S.D. Invictus FC</title>
-  <meta name="theme-color" content="#ff6600">
+  <meta name="theme-color" content="#141414">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Invictus FC">
@@ -12,53 +12,66 @@
   <link rel="icon" type="image/png" href="logo_invictus.png">
   <link rel="manifest" href="manifest.json">
   <style>
-    :root { --primary: #ff6600; --dark: #141414; --card: #ffffff; --bg: #f3f4f6; --text: #1f2937; --muted: #6b7280; }
+    :root { --primary: #ff6600; --primary-hover: #e65c00; --dark: #141414; --card: #ffffff; --bg: #f3f4f6; --text: #1f2937; --muted: #6b7280; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
-    .header { background: var(--dark); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary); position: sticky; top: 0; z-index: 100; }
+    body.home-mode { background: var(--dark); color: #fff; }
+    .header { background: var(--dark); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary); position: sticky; top: 0; z-index: 100; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { height: 34px; width: 34px; object-fit: contain; }
-    .header h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.5px; }
+    .header h1 { margin: 0; font-size: 1.02rem; letter-spacing: 0.5px; }
     .header span { color: var(--primary); }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .sync-badge { font-size: 0.72rem; color: #fed7aa; background: rgba(255, 102, 0, 0.25); padding: 4px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; }
-    .btn-logout { background: #333; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
-    .login-box { max-width: 400px; margin: 40px auto; background: var(--card); padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
-    .login-logo { width: 90px; height: 90px; object-fit: contain; margin-bottom: 10px; }
-    .login-box h2 { margin: 0 0 8px 0; color: var(--dark); }
-    .input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+    .btn-nav { background: #262626; color: #fff; border: 1px solid #404040; padding: 6px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn-logout { background: #7f1d1d; color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .home-screen { min-height: 100vh; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 18px 40px 18px; text-align: center; }
+    .home-logo { width: 155px; height: 155px; object-fit: contain; margin-bottom: 12px; border: none; background: transparent; }
+    .home-title { margin: 0 0 4px 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 1px; color: #ffffff; }
+    .home-title span { color: var(--primary); }
+    .home-subtitle { margin: 0 0 26px 0; font-size: 0.88rem; color: #9ca3af; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; max-width: 520px; }
+    .menu-btn { background: var(--primary); color: #ffffff; border: none; border-radius: 14px; padding: 20px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(255, 102, 0, 0.28); transition: transform 0.12s, background 0.15s; }
+    .menu-btn:active { transform: scale(0.97); background: var(--primary-hover); }
+    .menu-icon { font-size: 1.8rem; line-height: 1; }
+    .menu-label { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; }
+    .menu-sub { font-size: 0.7rem; opacity: 0.9; font-weight: 500; }
+    .menu-btn.construction { background: #262626; border: 2px dashed var(--primary); color: #fed7aa; box-shadow: none; }
+    .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+    .section-title { margin: 0 0 14px 0; font-size: 1.15rem; color: var(--dark); display: flex; align-items: center; justify-content: space-between; }
+    .login-box { max-width: 400px; margin: 30px auto; background: var(--card); padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+    .login-logo { width: 100px; height: 100px; object-fit: contain; margin-bottom: 10px; }
+    .input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; background: #fff; }
     .otp-input { text-align: center; font-size: 1.4rem; letter-spacing: 6px; font-weight: bold; }
-    .btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 4px; }
+    .btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 6px; }
     .btn:disabled { opacity: 0.6; }
     .btn-secondary { width: 100%; padding: 10px; background: #e5e7eb; color: var(--text); border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
-    .container { max-width: 900px; margin: 0 auto; padding: 15px; }
     .sticky-controls { position: sticky; top: 58px; z-index: 90; background: var(--bg); padding-top: 6px; padding-bottom: 6px; margin-bottom: 8px; }
     .user-bar { background: #fff; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .role-badge { background: var(--dark); color: var(--primary); padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-    .tab { flex: 1; padding: 10px; background: #e5e7eb; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--text); font-size: 0.88rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tab { flex: 1; min-width: 90px; padding: 10px 8px; background: #e5e7eb; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--text); font-size: 0.85rem; }
     .tab.active { background: var(--primary); color: #fff; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .filters input, .filters select { flex: 1; min-width: 140px; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
-    .card { background: var(--card); border-radius: 10px; padding: 15px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; border-left: 5px solid var(--primary); max-width: 100%; overflow: hidden; }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .card { background: var(--card); border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; border-left: 5px solid var(--primary); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .athlete-identity { display: flex; align-items: center; gap: 12px; }
-    .athlete-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); flex-shrink: 0; background: #e5e7eb; }
-    .athlete-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--dark); color: var(--primary); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
-    .card-title { font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0; }
+    .athlete-photo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); flex-shrink: 0; background: #e5e7eb; }
+    .athlete-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--dark); color: var(--primary); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .card-title { font-weight: 700; font-size: 1.02rem; margin: 0 0 2px 0; }
     .badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .badge { font-size: 0.74rem; padding: 4px 8px; border-radius: 5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
-    a.badge { text-decoration: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+    a.badge { text-decoration: none; cursor: pointer; }
     .b-year { background: #141414; color: #fff; }
     .b-sede { background: #dbeafe; color: #1e40af; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-warn { background: #fef9c3; color: #854d0e; }
     .b-exp { background: #fee2e2; color: #991b1b; }
     .doc-link { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-weight: 600; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; margin-top: 3px; margin-right: 5px; }
-    .doc-link:hover { background: #dbeafe; }
     .grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; font-size: 0.85rem; color: #374151; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f3f4f6; }
     .info-label { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.3px; }
-    .quick-actions { display: inline-flex; gap: 6px; margin-top: 4px; }
+    .quick-actions { display: inline-flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
     .act-btn { text-decoration: none; font-size: 0.74rem; font-weight: 600; padding: 4px 9px; border-radius: 5px; display: inline-flex; align-items: center; gap: 3px; }
     .act-call { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
     .act-wa { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
@@ -73,31 +86,134 @@
     .notice p { margin: 0; font-size: 0.9rem; line-height: 1.4; white-space: pre-line; }
     .admin-box { background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
     .btn-del { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 5px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .construction-box { background: #fff; border: 2px dashed var(--primary); border-radius: 14px; padding: 40px 20px; text-align: center; margin-top: 20px; }
     .hidden { display: none !important; }
     .error { color: #dc2626; font-size: 0.85rem; margin-top: 10px; }
-    .info-msg { color: #166534; background: #dcfce7; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 10px; }
+    .info-msg { color: #166534; background: #dcfce7; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 10px; }
     .search-wrap { position: relative; flex: 1; min-width: 140px; display: flex; align-items: center; }
     .search-wrap input { width: 100%; padding-right: 32px; }
     .clear-btn { position: absolute; right: 8px; background: #e5e7eb; color: #374151; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
-    .clear-btn:hover { background: #d1d5db; }
   </style>
 </head>
-<body>
-  <div class="header">
+<body class="home-mode">
+  <div id="topHeader" class="header hidden">
     <div class="brand">
       <img src="logo_invictus.png" alt="Logo">
       <h1>A.S.D. <span>INVICTUS FC</span></h1>
     </div>
     <div class="header-actions">
-      <span id="syncIndicator" class="sync-badge hidden">🔄 Aggiornamento...</span>
+      <span id="syncIndicator" class="sync-badge hidden">🔄 Sync...</span>
+      <button class="btn-nav" onclick="vaiAHome()">← Home</button>
       <button id="btnLogout" class="btn-logout hidden" onclick="logout()">Esci</button>
     </div>
   </div>
 
-  <div id="viewLogin" class="container">
+  <div id="viewHome" class="home-screen">
+    <img src="logo_invictus.png" class="home-logo" alt="A.S.D. Invictus FC">
+    <h1 class="home-title">A.S.D. <span>INVICTUS FC</span></h1>
+    <p class="home-subtitle">Portale Ufficiale Settore Giovanile</p>
+
+    <div class="menu-grid">
+      <button class="menu-btn" onclick="apriSezione('anagrafica')">
+        <span class="menu-icon">🔐</span>
+        <span class="menu-label">Anagrafica</span>
+        <span class="menu-sub">Area Riservata</span>
+      </button>
+
+      <button class="menu-btn" onclick="apriSezione('organigramma')">
+        <span class="menu-icon">👔</span>
+        <span class="menu-label">Organigramma</span>
+        <span class="menu-sub">Staff & Tecnici</span>
+      </button>
+
+      <button class="menu-btn" onclick="apriSezione('categorie')">
+        <span class="menu-icon">⚽</span>
+        <span class="menu-label">Categorie</span>
+        <span class="menu-sub">Rose & Annate</span>
+      </button>
+
+      <button class="menu-btn" onclick="apriSezione('comunicazioni')">
+        <span class="menu-icon">✉️</span>
+        <span class="menu-label">Comunicazioni</span>
+        <span class="menu-sub">Scrivi alla Società</span>
+      </button>
+
+      <button class="menu-btn construction" onclick="apriSezione('costruzione1')">
+        <span class="menu-icon">🚧</span>
+        <span class="menu-label">Under Construction</span>
+        <span class="menu-sub">In arrivo</span>
+      </button>
+
+      <button class="menu-btn construction" onclick="apriSezione('costruzione2')">
+        <span class="menu-icon">🚧</span>
+        <span class="menu-label">Under Construction</span>
+        <span class="menu-sub">In arrivo</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="viewOrganigramma" class="container hidden">
+    <h2 class="section-title">👔 Organigramma Societario e Tecnico</h2>
+    <div class="filters">
+      <div class="search-wrap">
+        <input type="text" id="searchOrgInput" placeholder="Cerca nome, ruolo o squadra..." oninput="renderOrganigramma()">
+        <button type="button" id="clearSearchOrg" class="clear-btn hidden" onclick="svuotaRicerca('searchOrgInput', 'clearSearchOrg', renderOrganigramma)">✕</button>
+      </div>
+    </div>
+    <div id="listaOrganigramma"><p style="text-align:center; color:var(--muted);">Caricamento organigramma...</p></div>
+  </div>
+
+  <div id="viewCategorie" class="container hidden">
+    <h2 class="section-title">⚽ Categorie Settore Giovanile</h2>
+    <div class="tabs">
+      <button id="catPulcini" class="tab active" onclick="selezionaCategoria('Pulcini')">Pulcini<br><small id="lblPulcini"></small></button>
+      <button id="catEsordienti" class="tab" onclick="selezionaCategoria('Esordienti')">Esordienti<br><small id="lblEsordienti"></small></button>
+      <button id="catGiovanissimi" class="tab" onclick="selezionaCategoria('Giovanissimi')">Giovanissimi<br><small id="lblGiovanissimi"></small></button>
+      <button id="catAllievi" class="tab" onclick="selezionaCategoria('Allievi')">Allievi<br><small id="lblAllievi"></small></button>
+    </div>
+    <div class="filters">
+      <div class="search-wrap">
+        <input type="text" id="searchCatInput" placeholder="Cerca nome atleta nella categoria..." oninput="renderCategorie()">
+        <button type="button" id="clearSearchCat" class="clear-btn hidden" onclick="svuotaRicerca('searchCatInput', 'clearSearchCat', renderCategorie)">✕</button>
+      </div>
+    </div>
+    <div id="listaCategorie"><p style="text-align:center; color:var(--muted);">Caricamento atleti...</p></div>
+  </div>
+
+  <div id="viewComunicazioni" class="container hidden">
+    <h2 class="section-title">✉️ Invia Comunicazione alla Società</h2>
+    <div class="card">
+      <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">Compila il modulo per inviare un messaggio, un certificato medico o un documento direttamente a <strong>info@invictusgrottazzolina.it</strong>.</p>
+      <input type="text" id="comMittente" class="input" placeholder="Il tuo Nome e Cognome (o nome atleta) *">
+      <input type="email" id="comEmail" class="input" placeholder="La tua Email per ricevere risposta *">
+      <select id="comOggetto" class="input">
+        <option value="Invio Certificato Medico">Invio Certificato Medico</option>
+        <option value="Invio Documento d'Identità">Invio Documento d'Identità</option>
+        <option value="Richiesta Informazioni Segreteria">Richiesta Informazioni Segreteria</option>
+        <option value="Segnalazione Assenza / Altro">Segnalazione Assenza / Altro</option>
+      </select>
+      <textarea id="comMessaggio" class="input" rows="4" placeholder="Scrivi qui il tuo messaggio... *"></textarea>
+      <div style="margin: 8px 0;">
+        <label style="font-size:0.82rem; font-weight:600; color:var(--text); display:block; margin-bottom:4px;">Allega file (PDF o Foto, max 5 MB - opzionale):</label>
+        <input type="file" id="comFile" accept=".pdf,image/*" style="font-size:0.85rem;">
+      </div>
+      <button id="btnInviaCom" class="btn" onclick="inviaComunicazione()">Invia alla Segreteria</button>
+      <div id="comEsito" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div id="viewCostruzione" class="container hidden">
+    <div class="construction-box">
+      <div style="font-size:3rem; margin-bottom:10px;">🚧</div>
+      <h2 style="margin:0 0 8px 0; color:var(--dark);">Under Construction</h2>
+      <p style="color:var(--muted); max-width:420px; margin:0 auto 20px auto;">Questa sezione del portale A.S.D. Invictus FC è in fase di sviluppo e sarà disponibile nei prossimi aggiornamenti.</p>
+      <button class="btn" style="max-width:220px;" onclick="vaiAHome()">Torna alla Home</button>
+    </div>
+  </div>
+  <div id="viewLogin" class="container hidden">
     <div class="login-box">
       <img src="logo_invictus.png" class="login-logo" alt="Invictus FC">
-      <h2>Area Riservata</h2>
+      <h2>Accesso Anagrafica</h2>
       
       <div id="stepEmail">
         <p style="color:var(--muted); font-size:0.9rem;">Inserisci l'indirizzo email registrato in segreteria. Riceverai un codice di verifica a 6 cifre.</p>
@@ -164,15 +280,243 @@
     const lt = String.fromCharCode(60);
     const hostScript = "script.google" + ".com";
     const API_URL = "https:" + sl + sl + hostScript + sl + "macros" + sl + "s" + sl + "AKfycbwM-xYOK3Dd8qm7GRziP5lGgC8LOm1QuXZiqxJoW5AeEunMqy1em6tu0V3DPsb-89Az" + sl + "exec";
+    
     let appData = null;
+    let publicData = null;
+    let categoriaAttiva = "Pulcini";
+
+    function calcolaMappaCategorie() {
+      const oggi = new Date();
+      const annoInizioStagione = oggi.getMonth() >= 6 ? oggi.getFullYear() : oggi.getFullYear() - 1;
+      return {
+        "Allievi": new Array(String(annoInizioStagione - 16), String(annoInizioStagione - 15)),
+        "Giovanissimi": new Array(String(annoInizioStagione - 14), String(annoInizioStagione - 13)),
+        "Esordienti": new Array(String(annoInizioStagione - 12), String(annoInizioStagione - 11)),
+        "Pulcini": new Array(String(annoInizioStagione - 10), String(annoInizioStagione - 9), String(annoInizioStagione - 8))
+      };
+    }
+
+    const MAPPA_CATEGORIE = calcolaMappaCategorie();
 
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 
     window.onload = function() {
+      new Array('Pulcini', 'Esordienti', 'Giovanissimi', 'Allievi').forEach(cat => {
+        const el = document.getElementById('lbl' + cat);
+        if (el) el.textContent = '(' + MAPPA_CATEGORIE[cat].map(a => a.slice(-2)).join('-') + ')';
+      });
+
+      const cachedPub = localStorage.getItem('invictus_public_cache');
+      if (cachedPub) {
+        try { publicData = JSON.parse(cachedPub); } catch (e) {}
+      }
+      caricaDatiPubblici();
+    };
+
+    async function chiamaServer(payload) {
+      const response = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      return await response.json();
+    }
+
+    async function caricaDatiPubblici() {
+      try {
+        const res = await chiamaServer({ azione: "datiPubblici" });
+        if (res.success) {
+          publicData = res;
+          localStorage.setItem('invictus_public_cache', JSON.stringify(res));
+          if (!document.getElementById('viewOrganigramma').classList.contains('hidden')) renderOrganigramma();
+          if (!document.getElementById('viewCategorie').classList.contains('hidden')) renderCategorie();
+        }
+      } catch (e) {}
+    }
+
+    function nascondiTutteLeViste() {
+      new Array('viewHome', 'viewOrganigramma', 'viewCategorie', 'viewComunicazioni', 'viewCostruzione', 'viewLogin', 'viewApp').forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function vaiAHome() {
+      nascondiTutteLeViste();
+      document.body.classList.add('home-mode');
+      document.getElementById('topHeader').classList.add('hidden');
+      document.getElementById('viewHome').classList.remove('hidden');
+    }
+
+    function apriSezione(sezione) {
+      nascondiTutteLeViste();
+      document.body.classList.remove('home-mode');
+      document.getElementById('topHeader').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+
+      if (sezione === 'organigramma') {
+        document.getElementById('viewOrganigramma').classList.remove('hidden');
+        renderOrganigramma();
+      } else if (sezione === 'categorie') {
+        document.getElementById('viewCategorie').classList.remove('hidden');
+        renderCategorie();
+      } else if (sezione === 'comunicazioni') {
+        document.getElementById('viewComunicazioni').classList.remove('hidden');
+      } else if (sezione === 'costruzione1' || sezione === 'costruzione2') {
+        document.getElementById('viewCostruzione').classList.remove('hidden');
+      } else if (sezione === 'anagrafica') {
+        apriAnagrafica();
+      }
+    }
+
+    function renderOrganigramma() {
+      const q = (document.getElementById('searchOrgInput').value || '').toLowerCase();
+      document.getElementById('clearSearchOrg').classList.toggle('hidden', !q);
+      const container = document.getElementById('listaOrganigramma');
+      if (!publicData || !publicData.staff) {
+        container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Caricamento organigramma in corso...' + lt + '/p>';
+        return;
+      }
+      const filtrati = publicData.staff.filter(s => {
+        return s.nome.toLowerCase().includes(q) ||
+               (s.ruolo && s.ruolo.toLowerCase().includes(q)) ||
+               (s.squadra && s.squadra.toLowerCase().includes(q));
+      });
+      if (filtrati.length === 0) {
+        container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun membro trovato.' + lt + '/p>';
+        return;
+      }
+      container.innerHTML = filtrati.map(s => {
+        const iniziali = s.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
+        const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
+        const contattiHtml = formattaContattoTel(s.telefono, s.telefono);
+        const mailHtml = s.email ? lt + 'div style="margin-top:4px; font-size:0.82rem;">✉️ ' + lt + 'a href="mailto:' + s.email + '" style="color:#1d4ed8; text-decoration:none;">' + s.email + lt + '/a>' + lt + '/div>' : '';
+        return lt + 'div class="card">' +
+          lt + 'div class="card-header">' +
+            lt + 'div class="athlete-identity">' + avatarHtml +
+              lt + 'div>' +
+                lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' +
+                lt + 'div style="font-size:0.8rem; color:var(--muted);">' + (s.ruolo || 'STAFF') + (s.squadra ? ' • ' + s.squadra : '') + lt + '/div>' +
+                mailHtml +
+              lt + '/div>' +
+            lt + '/div>' +
+            lt + '<span class="badge b-year">' + (s.ruolo || 'STAFF') + lt + '/span>' +
+          lt + '/div>' +
+          (s.telefono ? lt + '<div style="margin-top:10px; padding-top:8px; border-top:1px solid #f3f4f6;">' + contattiHtml + lt + '/div>' : '') +
+        lt + '/div>';
+      }).join('');
+    }
+
+    function selezionaCategoria(cat) {
+      categoriaAttiva = cat;
+      new Array('Pulcini', 'Esordienti', 'Giovanissimi', 'Allievi').forEach(c => {
+        document.getElementById('cat' + c).classList.toggle('active', c === cat);
+      });
+      renderCategorie();
+    }
+
+    function renderCategorie() {
+      const q = (document.getElementById('searchCatInput').value || '').toLowerCase();
+      document.getElementById('clearSearchCat').classList.toggle('hidden', !q);
+      const container = document.getElementById('listaCategorie');
+      if (!publicData || !publicData.atleti) {
+        container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Caricamento atleti in corso...' + lt + '/p>';
+        return;
+      }
+      const annateAmmesse = MAPPA_CATEGORIE[categoriaAttiva] || new Array();
+      const filtrati = publicData.atleti.filter(a => {
+        return annateAmmesse.includes(String(a.annata)) && a.nome.toLowerCase().includes(q);
+      });
+      if (filtrati.length === 0) {
+        container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun atleta trovato nella categoria ' + categoriaAttiva + '.' + lt + '/p>';
+        return;
+      }
+      container.innerHTML = filtrati.map(a => {
+        const iniziali = a.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
+        const avatarHtml = a.urlFoto ? lt + 'img src="' + a.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
+        return lt + 'div class="card">' +
+          lt + 'div class="card-header">' +
+            lt + 'div class="athlete-identity">' + avatarHtml +
+              lt + 'div>' +
+                lt + 'h3 class="card-title">' + a.nome + lt + '/h3>' +
+                lt + 'div style="font-size:0.78rem; color:var(--muted);">Categoria ' + categoriaAttiva + lt + '/div>' +
+              lt + '/div>' +
+            lt + '/div>' +
+            lt + '<span class="badge b-year">' + a.annata + lt + '/span>' +
+          lt + '/div>' +
+        lt + '/div>';
+      }).join('');
+    }
+    function leggiFileBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',').at(1));
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function inviaComunicazione() {
+      const mittente = document.getElementById('comMittente').value.trim();
+      const emailMittente = document.getElementById('comEmail').value.trim();
+      const oggetto = document.getElementById('comOggetto').value;
+      const messaggio = document.getElementById('comMessaggio').value.trim();
+      const fileInput = document.getElementById('comFile');
+      const esito = document.getElementById('comEsito');
+      const btn = document.getElementById('btnInviaCom');
+
+      esito.innerHTML = "";
+      if (!mittente || !emailMittente || !messaggio) {
+        esito.innerHTML = lt + 'div class="error">Compila tutti i campi obbligatori (*).' + lt + '/div>';
+        return;
+      }
+
+      let allegatoBase64 = "";
+      let nomeFile = "";
+      let mimeType = "";
+
+      if (fileInput.files && fileInput.files.at(0)) {
+        const file = fileInput.files.at(0);
+        if (file.size > 5 * 1024 * 1024) {
+          esito.innerHTML = lt + 'div class="error">Il file supera il limite massimo di 5 MB.' + lt + '/div>';
+          return;
+        }
+        allegatoBase64 = await leggiFileBase64(file);
+        nomeFile = file.name;
+        mimeType = file.type;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Invio in corso...";
+      try {
+        const res = await chiamaServer({
+          azione: "inviaComunicazione",
+          mittente: mittente,
+          emailMittente: emailMittente,
+          oggetto: oggetto,
+          messaggio: messaggio,
+          allegatoBase64: allegatoBase64,
+          nomeFile: nomeFile,
+          mimeType: mimeType
+        });
+        btn.disabled = false;
+        btn.textContent = "Invia alla Segreteria";
+        if (!res.success) {
+          esito.innerHTML = lt + 'div class="error">' + res.message + lt + '/div>';
+          return;
+        }
+        esito.innerHTML = lt + 'div class="info-msg">✅ ' + res.message + lt + '/div>';
+        document.getElementById('comMittente').value = "";
+        document.getElementById('comEmail').value = "";
+        document.getElementById('comMessaggio').value = "";
+        fileInput.value = "";
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = "Invia alla Segreteria";
+        esito.innerHTML = lt + 'div class="error">Errore di connessione. Riprova.' + lt + '/div>';
+      }
+    }
+
+    function apriAnagrafica() {
       const savedEmail = localStorage.getItem('invictus_email');
       const savedToken = localStorage.getItem('invictus_token');
       const cachedData = localStorage.getItem('invictus_cache');
-      
+
       if (savedEmail && savedToken) {
         document.getElementById('emailInput').value = savedEmail;
         if (cachedData) {
@@ -185,13 +529,11 @@
             localStorage.removeItem('invictus_cache');
           }
         }
+        document.getElementById('viewLogin').classList.remove('hidden');
         accediConToken(savedEmail, savedToken, false);
+      } else {
+        document.getElementById('viewLogin').classList.remove('hidden');
       }
-    };
-
-    async function chiamaServer(payload) {
-      const response = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-      return await response.json();
     }
 
     function tornaAEmail() {
@@ -277,7 +619,9 @@
         }
         localStorage.setItem('invictus_cache', JSON.stringify(res));
         appData = res;
-        inizializzaApp();
+        if (!document.getElementById('viewApp').classList.contains('hidden')) {
+          inizializzaApp();
+        }
       } catch (err) {
         syncInd.classList.add('hidden');
       }
@@ -311,12 +655,12 @@
       document.getElementById('adminBachecaBox').classList.toggle('hidden', appData.utente.ruolo !== 'AMMINISTRATORE');
       if (appData.utente.ruolo !== 'GENITORE') {
         document.getElementById('tabStaff').classList.remove('hidden');
-        document.getElementById('countStaff').textContent = (appData.staff || []).length;
+        document.getElementById('countStaff').textContent = (appData.staff || new Array()).length;
         renderStaff();
       } else {
         document.getElementById('tabStaff').classList.add('hidden');
       }
-      const years = [...new Set(appData.atleti.map(a => a.annata).filter(Boolean))].sort();
+      const years = Array.from(new Set(appData.atleti.map(a => a.annata).filter(Boolean))).sort();
       const sel = document.getElementById('yearFilter');
       sel.innerHTML = '<option value="">Tutte le annate</option>';
       years.forEach(y => { sel.innerHTML += '<option value="' + y + '">Annata ' + y + '</option>'; });
@@ -378,7 +722,7 @@
         else if (a.giorniScadenza <= 30) { certClass = 'b-warn'; certText = 'Scade tra ' + a.giorniScadenza + ' gg (' + a.scadenzaCertificato + ')'; }
         const certBadge = a.urlCertificato ? lt + 'a href="' + a.urlCertificato + '" target="_blank" class="badge ' + certClass + '">📄 ' + certText + lt + '/a>' : lt + 'span class="badge ' + certClass + '">' + certText + lt + '/span>';
         const docHtml = a.urlDocumento ? lt + 'a href="' + a.urlDocumento + '" target="_blank" class="doc-link">🪪 ' + (a.documento || 'Apri Documento') + lt + '/a>' : (a.documento || '-');
-        const iniziali = a.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
+        const iniziali = a.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
         const avatarHtml = a.urlFoto ? lt + 'img src="' + a.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
         let muteHtml = '';
         if (a.magliaNeroArancio) muteHtml += lt + 'span class="muta-tag m-na">Invictus Nero/Arancio: #' + a.magliaNeroArancio + lt + '/span>';
@@ -394,7 +738,7 @@
       const q = (document.getElementById('searchStaffInput').value || '').toLowerCase();
       document.getElementById('clearSearchStaff').classList.toggle('hidden', !q);
       const container = document.getElementById('listaStaff');
-      const filtrati = (appData.staff || []).filter(s => {
+      const filtrati = (appData.staff || new Array()).filter(s => {
         return s.nome.toLowerCase().includes(q) ||
                (s.ruolo && s.ruolo.toLowerCase().includes(q)) ||
                (s.squadra && s.squadra.toLowerCase().includes(q));
@@ -405,7 +749,7 @@
         return;
       }
       container.innerHTML = filtrati.map(s => {
-        const iniziali = s.nome.split(' ').slice(0, 2).map(p => p[0]).join('');
+        const iniziali = s.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
         const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
         const docsHtml = (s.documenti && s.documenti.length > 0) ? s.documenti.map(d => lt + 'a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + lt + '/a>').join('') : (s.documento || '-');
         const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' + lt + 'div style="font-size:0.78rem; color:var(--muted);">' + (s.ruolo || 'STAFF') + (s.squadra ? ' • Squadra: ' + s.squadra : '') + lt + '/div>' + lt + '/div>' + lt + '/div>';
