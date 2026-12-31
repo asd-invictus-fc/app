@@ -159,7 +159,7 @@ function renderOrganigramma() {
     const qualifica = s.qualifica || '';
     return '<div class="card">' +
       '<div class="card-header">' +
-        '' + avatarHtml +
+        lt + 'div class="athlete-identity">' + avatarHtml +
           '<div>' +
             '<h3 class="card-title">' + s.nome + '</h3>' +
             (s.email ? '<div style="font-size:0.8rem; color:var(--muted);">' + s.email + '</div>' : '') +
