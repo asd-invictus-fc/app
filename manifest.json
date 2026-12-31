@@ -1,23 +1,16 @@
 {
   "name": "A.S.D. Invictus FC",
   "short_name": "Invictus FC",
-  "start_url": ".",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#141414",
   "theme_color": "#141414",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "icona_app.png",
+      "src": "logo_home.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icona_app.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
