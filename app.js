@@ -528,9 +528,6 @@ function renderStaff() {
 function renderBacheca() {
   const container = document.getElementById('listaBacheca');
   if (appData.bacheca.length === 0) {
-function renderBacheca() {
-  const container = document.getElementById('listaBacheca');
-  if (appData.bacheca.length === 0) {
     container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessuna comunicazione presente.' + lt + '/p>';
     return;
   }
