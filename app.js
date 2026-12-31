@@ -129,21 +129,19 @@ function renderOrganigramma() {
   container.innerHTML = filtrati.map(s => {
     const iniziali = s.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
     const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
-    const contattiHtml = formattaContattoTel(s.telefono, s.telefono);
-    const mailHtml = s.email ? lt + 'div style="margin-top:4px; font-size:0.82rem;">✉️ ' + lt + 'a href="mailto:' + s.email + '" style="color:#1d4ed8; text-decoration:none;">' + s.email + lt + '/a>' + lt + '/div>' : '';
+    const contattiHtml = formattaContattoCompleto(s.telefono, s.telefono, s.email);
     const qualifica = s.qualifica || '';
     return lt + 'div class="card">' +
       lt + 'div class="card-header">' +
         lt + 'div class="athlete-identity">' + avatarHtml +
           lt + 'div>' +
             lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' +
-            (qualifica ? lt + '<div style="font-size:0.82rem; color:var(--muted); font-weight:600;">' + qualifica + lt + '/div>' : '') +
-            mailHtml +
+            (s.email ? lt + '<div style="font-size:0.8rem; color:var(--muted);">' + s.email + lt + '/div>' : '') +
           lt + '/div>' +
         lt + '/div>' +
         (qualifica ? lt + '<span class="badge b-year">' + qualifica + lt + '/span>' : '') +
       lt + '/div>' +
-      (s.telefono ? lt + '<div style="margin-top:10px; padding-top:8px; border-top:1px solid #f3f4f6;">' + contattiHtml + lt + '/div>' : '') +
+      ((s.telefono || s.email) ? lt + '<div style="margin-top:10px; padding-top:8px; border-top:1px solid #f3f4f6;">' + contattiHtml + lt + '/div>' : '') +
     lt + '/div>';
   }).join('');
 }
@@ -450,13 +448,31 @@ function cambiaTab(tab) {
   document.getElementById('staffFilterBar').classList.toggle('hidden', tab !== 'staff');
 }
 
-function formattaContattoTel(nome, tel) {
-  if (!tel) return nome || '-';
-  const numPulito = tel.replace(/\D/g, '');
-  const intestazione = (nome && nome !== tel) ? nome + ' - ' + lt + 'strong>' + tel + lt + '/strong>' : lt + 'strong>' + tel + lt + '/strong>';
-  if (numPulito.length < 8) return intestazione;
-  const waNum = numPulito.startsWith('39') ? numPulito : '39' + numPulito;
-  return lt + 'div>' + intestazione + lt + '/div>' + lt + 'div class="quick-actions">' + lt + 'a href="tel:' + numPulito + '" class="act-btn act-call">📞 Chiama' + lt + '/a>' + lt + 'a href="whatsapp://send?phone=' + waNum + '" class="act-btn act-wa">💬 WhatsApp' + lt + '/a>' + lt + '/div>';
+function formattaContattoCompleto(nome, tel, email) {
+  const haNome = nome && nome !== tel && nome !== email;
+  const haTel = tel && tel.replace(/\D/g, '').length >= 8;
+  const haMail = email && email.includes('@');
+
+  if (!haNome && !tel && !haMail) return '-';
+
+  let rigaTesto = '';
+  if (haNome) rigaTesto += lt + 'strong>' + nome + lt + '/strong>';
+  if (tel) rigaTesto += (rigaTesto ? ' • ' : '') + tel;
+  if (haMail) rigaTesto += (rigaTesto ? lt + 'br>' : '') + lt + 'span style="font-size:0.8rem; color:var(--muted);">' + email + lt + '/span>';
+
+  let pulsanti = '';
+  if (haTel) {
+    const numPulito = tel.replace(/\D/g, '');
+    const waNum = numPulito.startsWith('39') ? numPulito : '39' + numPulito;
+    pulsanti += lt + 'a href="tel:' + numPulito + '" class="act-btn act-call">📞 Chiama' + lt + '/a>';
+    pulsanti += lt + 'a href="whatsapp://send?phone=' + waNum + '" class="act-btn act-wa">💬 WhatsApp' + lt + '/a>';
+  }
+  if (haMail) {
+    pulsanti += lt + 'a href="mailto:' + email + '" class="act-btn" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;">✉️ Email' + lt + '/a>';
+  }
+
+  return lt + 'div>' + rigaTesto + lt + '/div>' +
+    (pulsanti ? lt + 'div class="quick-actions">' + pulsanti + lt + '/div>' : '');
 }
 
 function svuotaRicerca(inputId, btnId, callback) {
@@ -498,7 +514,18 @@ function renderAtleti() {
     if (a.magliaSanMarco) muteHtml += lt + 'span class="muta-tag m-sm">San Marco Bianco/Azzurro: #' + a.magliaSanMarco + lt + '/span>';
     const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + a.nome + lt + '/h3>' + lt + 'div style="font-size:0.78rem; color:var(--muted);">Nato il ' + a.dataNascita + ' • CF: ' + a.codiceFiscale + lt + '/div>' + lt + '/div>' + lt + '/div>';
     const bloccoBadge = lt + 'div class="badges">' + (a.altraSede ? lt + 'span class="badge b-sede">Altra Sede' + lt + '/span>' : '') + lt + 'span class="badge b-year">' + a.annata + lt + '/span>' + certBadge + lt + '/div>';
-    return lt + 'div class="card">' + lt + 'div class="card-header">' + bloccoIdentita + bloccoBadge + lt + '/div>' + (muteHtml ? lt + 'div class="mute-box">' + muteHtml + lt + '/div>' : '') + lt + 'div class="grid-info">' + lt + 'div>' + lt + 'span class="info-label">Tesseramento FIGC:' + lt + '/span>' + lt + 'br>' + lt + 'strong>' + a.statoTesseramento + lt + '/strong> (Matr. ' + (a.matricola || '-') + ' / Tess. ' + (a.tessera || '-') + ')' + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Documento Identità:' + lt + '/span>' + lt + 'br>' + docHtml + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Residenza:' + lt + '/span>' + lt + 'br>' + (a.indirizzo || '-') + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Contatti Atleta:' + lt + '/span>' + formattaContattoTel(a.telefono, a.telefono) + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Genitore/Tutore 1:' + lt + '/span>' + formattaContattoTel(a.genitore1, a.telGen1) + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Genitore/Tutore 2:' + lt + '/span>' + formattaContattoTel(a.genitore2, a.telGen2) + lt + '/div>' + lt + '/div>' + lt + '/div>';
+    return lt + 'div class="card">' +
+      lt + 'div class="card-header">' + bloccoIdentita + bloccoBadge + lt + '/div>' +
+      (muteHtml ? lt + 'div class="mute-box">' + muteHtml + lt + '/div>' : '') +
+      lt + 'div class="grid-info">' +
+        lt + 'div>' + lt + 'span class="info-label">Tesseramento FIGC:' + lt + '/span>' + lt + 'br>' + lt + 'strong>' + a.statoTesseramento + lt + '/strong> (Matr. ' + (a.matricola || '-') + ' / Tess. ' + (a.tessera || '-') + ')' + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Documento Identità:' + lt + '/span>' + lt + 'br>' + docHtml + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Residenza:' + lt + '/span>' + lt + 'br>' + (a.indirizzo || '-') + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Contatti Atleta:' + lt + '/span>' + formattaContattoCompleto('', a.telefono, a.email) + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Genitore/Tutore 1:' + lt + '/span>' + formattaContattoCompleto(a.genitore1, a.telGen1, a.mailGen1) + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Genitore/Tutore 2:' + lt + '/span>' + formattaContattoCompleto(a.genitore2, a.telGen2, a.mailGen2) + lt + '/div>' +
+      lt + '/div>' +
+    lt + '/div>';
   }).join('');
 }
 
@@ -507,9 +534,11 @@ function renderStaff() {
   document.getElementById('clearSearchStaff').classList.toggle('hidden', !q);
   const container = document.getElementById('listaStaff');
   const filtrati = (appData.staff || new Array()).filter(s => {
+    const qual = s.qualifica || '';
+    const sq = s.squadra || '';
     return s.nome.toLowerCase().includes(q) ||
-           (s.ruolo && s.ruolo.toLowerCase().includes(q)) ||
-           (s.squadra && s.squadra.toLowerCase().includes(q));
+           qual.toLowerCase().includes(q) ||
+           sq.toLowerCase().includes(q);
   });
   document.getElementById('countStaff').textContent = filtrati.length;
   if (filtrati.length === 0) {
@@ -520,8 +549,18 @@ function renderStaff() {
     const iniziali = s.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
     const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
     const docsHtml = (s.documenti && s.documenti.length > 0) ? s.documenti.map(d => lt + 'a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + lt + '/a>').join('') : (s.documento || '-');
-    const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' + lt + 'div style="font-size:0.78rem; color:var(--muted);">' + (s.ruolo || 'STAFF') + (s.squadra ? ' • Squadra: ' + s.squadra : '') + lt + '/div>' + lt + '/div>' + lt + '/div>';
-    return lt + 'div class="card">' + lt + 'div class="card-header">' + bloccoIdentita + lt + 'span class="badge b-year">' + (s.ruolo || 'STAFF') + lt + '/span>' + lt + '/div>' + lt + 'div class="grid-info">' + lt + 'div>' + lt + 'span class="info-label">Contatto:' + lt + '/span>' + formattaContattoTel(s.telefono, s.telefono) + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Email & CF:' + lt + '/span>' + lt + 'br>' + (s.email || '-') + lt + 'br>CF: ' + (s.codiceFiscale || '-') + lt + '/div>' + lt + 'div>' + lt + 'span class="info-label">Documenti Allegati:' + lt + '/span>' + lt + 'br>' + docsHtml + lt + '/div>' + lt + '/div>' + lt + '/div>';
+    const qualifica = s.qualifica || '';
+    const isAllenatore = qualifica.toUpperCase().includes('ALLENATORE') || (s.ruolo && s.ruolo.toUpperCase() === 'ALLENATORE');
+    const sottotitolo = (isAllenatore && s.squadra) ? 'Squadra: ' + s.squadra : '';
+    const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' + (sottotitolo ? lt + '<div style="font-size:0.78rem; color:var(--muted);">' + sottotitolo + lt + '/div>' : '') + lt + '/div>' + lt + '/div>';
+        return lt + 'div class="card">' +
+      lt + 'div class="card-header">' + bloccoIdentita + (qualifica ? lt + 'span class="badge b-year">' + qualifica + lt + '/span>' : '') + lt + '/div>' +
+      lt + 'div class="grid-info">' +
+        lt + 'div>' + lt + 'span class="info-label">Contatti:' + lt + '/span>' + formattaContattoCompleto('', s.telefono, s.email) + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Codice Fiscale:' + lt + '/span>' + lt + 'br>' + (s.codiceFiscale || '-') + lt + '/div>' +
+        lt + 'div>' + lt + 'span class="info-label">Documenti Allegati:' + lt + '/span>' + lt + 'br>' + docsHtml + lt + '/div>' +
+      lt + '/div>' +
+    lt + '/div>';
   }).join('');
 }
 
