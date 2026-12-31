@@ -2,6 +2,31 @@ const sl = String.fromCharCode(47);
 const lt = String.fromCharCode(60);
 const hostScript = "script.google" + ".com";
 const API_URL = "https:" + sl + sl + hostScript + sl + "macros" + sl + "s" + sl + "AKfycbwM-xYOK3Dd8qm7GRziP5lGgC8LOm1QuXZiqxJoW5AeEunMqy1em6tu0V3DPsb-89Az" + sl + "exec";
+const CLIENT_VERSION = "2.1";
+
+function controllaVersioneApp(serverVersion) {
+  if (serverVersion && serverVersion !== CLIENT_VERSION) {
+    const banner = document.getElementById('updateBanner');
+    if (banner) banner.classList.remove('hidden');
+  }
+}
+
+async function eseguiUpgradeApp() {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (let r of regs) await r.unregister();
+    }
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      for (let k of keys) await caches.delete(k);
+    }
+  } catch (e) {}
+  // Svuota solo la cache dati ma mantiene email e token di accesso!
+  localStorage.removeItem('invictus_public_cache');
+  localStorage.removeItem('invictus_cache');
+  window.location.href = window.location.pathname + '?v=' + new Date().getTime();
+}
 
 let appData = null;
 let publicData = null;
@@ -68,6 +93,7 @@ async function caricaDatiPubblici() {
   try {
     const res = await chiamaServer({ azione: "datiPubblici" });
     if (res.success) {
+      controllaVersioneApp(res.appVersion);
       publicData = res;
       localStorage.setItem('invictus_public_cache', JSON.stringify(res));
       if (!document.getElementById('viewOrganigramma').classList.contains('hidden')) renderOrganigramma();
