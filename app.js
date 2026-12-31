@@ -141,7 +141,7 @@ function renderOrganigramma() {
   document.getElementById('clearSearchOrg').classList.toggle('hidden', !q);
   const container = document.getElementById('listaOrganigramma');
   if (!publicData || !publicData.staff) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Caricamento organigramma in corso...' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Caricamento organigramma in corso...</p>';
     return;
   }
   const filtrati = publicData.staff.filter(s => {
@@ -149,26 +149,26 @@ function renderOrganigramma() {
     return s.nome.toLowerCase().includes(q) || qual.toLowerCase().includes(q);
   });
   if (filtrati.length === 0) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun membro trovato.' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Nessun membro trovato.</p>';
     return;
   }
   container.innerHTML = filtrati.map(s => {
     const iniziali = s.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
-    const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
+    const avatarHtml = s.urlFoto ? '<img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : '<div class="athlete-avatar">' + iniziali + '</div>';
     const contattiHtml = formattaContattoCompleto(s.telefono, s.telefono, s.email);
     const qualifica = s.qualifica || '';
-    return lt + 'div class="card">' +
-      lt + 'div class="card-header">' +
-        lt + 'div class="athlete-identity">' + avatarHtml +
-          lt + 'div>' +
-            lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' +
-            (s.email ? lt + '<div style="font-size:0.8rem; color:var(--muted);">' + s.email + lt + '/div>' : '') +
-          lt + '/div>' +
-        lt + '/div>' +
-        (qualifica ? lt + '<span class="badge b-year">' + qualifica + lt + '/span>' : '') +
-      lt + '/div>' +
-      ((s.telefono || s.email) ? lt + '<div style="margin-top:10px; padding-top:8px; border-top:1px solid #f3f4f6;">' + contattiHtml + lt + '/div>' : '') +
-    lt + '/div>';
+    return '<div class="card">' +
+      '<div class="card-header">' +
+        '' + avatarHtml +
+          '<div>' +
+            '<h3 class="card-title">' + s.nome + '</h3>' +
+            (s.email ? '<div style="font-size:0.8rem; color:var(--muted);">' + s.email + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+        (qualifica ? '<span class="badge b-year">' + qualifica + '</span>' : '') +
+      '</div>' +
+      ((s.telefono || s.email) ? '<div style="margin-top:10px; padding-top:8px; border-top:1px solid #f3f4f6;">' + contattiHtml + '</div>' : '') +
+    '</div>';
   }).join('');
 }
 
@@ -204,7 +204,7 @@ function renderCategorie() {
   document.getElementById('clearSearchCat').classList.toggle('hidden', !q);
   const container = document.getElementById('listaCategorie');
   if (!publicData || !publicData.atleti) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Caricamento atleti in corso...' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Caricamento atleti in corso...</p>';
     return;
   }
   const annateAmmesse = MAPPA_CATEGORIE[categoriaAttiva] || new Array();
@@ -215,25 +215,26 @@ function renderCategorie() {
     return matchCat && matchSub && a.nome.toLowerCase().includes(q);
   });
   if (filtrati.length === 0) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun atleta trovato.' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Nessun atleta trovato.</p>';
     return;
   }
   container.innerHTML = filtrati.map(a => {
     const iniziali = a.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
-    const avatarHtml = a.urlFoto ? lt + 'img src="' + a.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
-    return lt + 'div class="card">' +
-      lt + 'div class="card-header">' +
+    const avatarHtml = a.urlFoto ? '<img src="' + a.urlFoto + '" class="athlete-photo" alt="">' : '<div class="athlete-avatar">' + iniziali + '</div>';
+    return '<div class="card">' +
+      '<div class="card-header">' +
         lt + 'div class="athlete-identity">' + avatarHtml +
-          lt + 'div>' +
-            lt + 'h3 class="card-title">' + a.nome + lt + '/h3>' +
-            lt + '<div style="font-size:0.78rem; color:var(--muted);">Categoria ' + categoriaAttiva + lt + '/div>' +
-          lt + '/div>' +
-        lt + '/div>' +
-        lt + '<span class="badge b-year">' + a.annata + lt + '/span>' +
-      lt + '/div>' +
-    lt + '/div>';
+          '<div>' +
+            '<h3 class="card-title">' + a.nome + '</h3>' +
+            '<div style="font-size:0.78rem; color:var(--muted);">Categoria ' + categoriaAttiva + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span class="badge b-year">' + a.annata + '</span>' +
+      '</div>' +
+    '</div>';
   }).join('');
 }
+
 function leggiFileBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -569,25 +570,25 @@ function renderStaff() {
   });
   document.getElementById('countStaff').textContent = filtrati.length;
   if (filtrati.length === 0) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun membro dello staff trovato.' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Nessun membro dello staff trovato.</p>';
     return;
   }
   container.innerHTML = filtrati.map(s => {
     const iniziali = s.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
-    const avatarHtml = s.urlFoto ? lt + 'img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
-    const docsHtml = (s.documenti && s.documenti.length > 0) ? s.documenti.map(d => lt + 'a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + lt + '/a>').join('') : (s.documento || '-');
+    const avatarHtml = s.urlFoto ? '<img src="' + s.urlFoto + '" class="athlete-photo" alt="">' : '<div class="athlete-avatar">' + iniziali + '</div>';
+    const docsHtml = (s.documenti && s.documenti.length > 0) ? s.documenti.map(d => '<a href="' + d.url + '" target="_blank" class="doc-link">📄 ' + d.nome + '</a>').join('') : (s.documento || '-');
     const qualifica = s.qualifica || '';
     const isAllenatore = qualifica.toUpperCase().includes('ALLENATORE') || (s.ruolo && s.ruolo.toUpperCase() === 'ALLENATORE');
     const sottotitolo = (isAllenatore && s.squadra) ? 'Squadra: ' + s.squadra : '';
-    const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + lt + 'div>' + lt + 'h3 class="card-title">' + s.nome + lt + '/h3>' + (sottotitolo ? lt + '<div style="font-size:0.78rem; color:var(--muted);">' + sottotitolo + lt + '/div>' : '') + lt + '/div>' + lt + '/div>';
-        return lt + 'div class="card">' +
-      lt + 'div class="card-header">' + bloccoIdentita + (qualifica ? lt + 'span class="badge b-year">' + qualifica + lt + '/span>' : '') + lt + '/div>' +
-      lt + 'div class="grid-info">' +
-        lt + 'div>' + lt + 'span class="info-label">Contatti:' + lt + '/span>' + formattaContattoCompleto('', s.telefono, s.email) + lt + '/div>' +
-        lt + 'div>' + lt + 'span class="info-label">Codice Fiscale:' + lt + '/span>' + lt + 'br>' + (s.codiceFiscale || '-') + lt + '/div>' +
-        lt + 'div>' + lt + 'span class="info-label">Documenti Allegati:' + lt + '/span>' + lt + 'br>' + docsHtml + lt + '/div>' +
-      lt + '/div>' +
-    lt + '/div>';
+    const bloccoIdentita = lt + 'div class="athlete-identity">' + avatarHtml + '<div><h3 class="card-title">' + s.nome + '</h3>' + (sottotitolo ? '<div style="font-size:0.78rem; color:var(--muted);">' + sottotitolo + '</div>' : '') + '</div></div>';
+    return '<div class="card">' +
+      '<div class="card-header">' + bloccoIdentita + (qualifica ? '<span class="badge b-year">' + qualifica + '</span>' : '') + '</div>' +
+      '<div class="grid-info">' +
+        '<div><span class="info-label">Contatti:</span>' + formattaContattoCompleto('', s.telefono, s.email) + '</div>' +
+        '<div><span class="info-label">Codice Fiscale:</span><br>' + (s.codiceFiscale || '-') + '</div>' +
+        '<div><span class="info-label">Documenti Allegati:</span><br>' + docsHtml + '</div>' +
+      '</div>' +
+    '</div>';
   }).join('');
 }
 
