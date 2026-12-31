@@ -148,10 +148,10 @@
         <span class="menu-sub">Scrivi alla Società</span>
       </button>
 
-      <button class="menu-btn construction" onclick="apriSezione('costruzione1')">
-        <span class="menu-icon">🚧</span>
-        <span class="menu-label">Under Construction</span>
-        <span class="menu-sub">In arrivo</span>
+      <button class="menu-btn" onclick="apriSezione('liberatorie')">
+        <span class="menu-icon">📝</span>
+        <span class="menu-label">Liberatorie</span>
+        <span class="menu-sub">Foto/Video & Trasporto</span>
       </button>
 
       <button class="menu-btn construction" onclick="apriSezione('costruzione2')">
@@ -237,6 +237,20 @@
         <button id="btnVerificaOTP" class="btn" onclick="confermaCodiceOTP()">Verifica</button>
         <button type="button" class="btn-secondary" onclick="tornaAEmail()">Indietro</button>
       </div>
+            <div id="stepRegistrazione" class="hidden" style="text-align:left; margin-top:12px; border-top:1px solid #e5e7eb; padding-top:12px;">
+        <p style="font-size:0.85rem; color:var(--dark); font-weight:600; margin-top:0;">Richiedi l'abilitazione alla segreteria:</p>
+        <select id="regRuolo" class="input">
+          <option value="GENITORE">Genitore / Tutore di un atleta</option>
+          <option value="ATLETA">Atleta tesserato</option>
+          <option value="ALLENATORE">Allenatore / Tecnico</option>
+          <option value="DIRIGENTE">Dirigente / Collaboratore</option>
+        </select>
+        <input type="text" id="regNome" class="input" placeholder="Il tuo Nome e Cognome *">
+        <input type="tel" id="regTel" class="input" placeholder="Il tuo numero di cellulare *">
+        <input type="text" id="regDettaglio" class="input" placeholder="Nome e annata atleta (se genitore) o ruolo">
+        <button type="button" id="btnInviaReg" class="btn" onclick="inviaRichiestaReg()">Invia Richiesta di Abilitazione</button>
+        <button type="button" class="btn-secondary" onclick="tornaAEmail()">Annulla</button>
+      </div>
       <div id="loginError" class="error"></div>
     </div>
   </div>
@@ -280,6 +294,10 @@
       </div>
       <div id="listaBacheca"></div>
     </div>
+  </div>
+    <div id="viewLiberatorie" class="container hidden">
+    <h2 class="section-title">📝 Liberatorie & Autorizzazioni</h2>
+    <div id="contenutoLiberatorie"></div>
   </div>
   <script src="app.js"></script>
 </body>
