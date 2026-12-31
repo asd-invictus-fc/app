@@ -409,6 +409,7 @@ async function accediConToken(email, token, silent) {
       errDiv.textContent = res.message || "Sessione scaduta. Effettua nuovamente l'accesso.";
       return;
     }
+    controllaVersioneApp(res.appVersion);
     localStorage.setItem('invictus_cache', JSON.stringify(res));
     appData = res;
     if (!document.getElementById('viewApp').classList.contains('hidden')) {
