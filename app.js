@@ -533,7 +533,12 @@ function renderAtleti() {
     if (a.giorniScadenza <= 0) { certClass = 'b-exp'; certText = 'Cert. SCADUTO (' + a.scadenzaCertificato + ')'; }
     else if (a.giorniScadenza <= 30) { certClass = 'b-warn'; certText = 'Scade tra ' + a.giorniScadenza + ' gg (' + a.scadenzaCertificato + ')'; }
     const certBadge = a.urlCertificato ? lt + 'a href="' + a.urlCertificato + '" target="_blank" class="badge ' + certClass + '">📄 ' + certText + lt + '/a>' : lt + 'span class="badge ' + certClass + '">' + certText + lt + '/span>';
-    const docHtml = a.urlDocumento ? lt + 'a href="' + a.urlDocumento + '" target="_blank" class="doc-link">🪪 ' + (a.documento || 'Apri Documento') + lt + '/a>' : (a.documento || '-');
+    let docHtml = a.documento || '-';
+    if (a.documentiIdentita && a.documentiIdentita.length > 0) {
+      docHtml = a.documentiIdentita.map(d => '<a href="' + d.url + '" target="_blank" class="doc-link">🪪 ' + d.nome + '</a>').join(' ');
+    } else if (a.urlDocumento) {
+      docHtml = '<a href="' + a.urlDocumento + '" target="_blank" class="doc-link">🪪 ' + (a.documento || 'Apri Documento') + '</a>';
+    }
     const iniziali = a.nome.split(' ').slice(0, 2).map(p => p.at(0)).join('');
     const avatarHtml = a.urlFoto ? lt + 'img src="' + a.urlFoto + '" class="athlete-photo" alt="">' : lt + 'div class="athlete-avatar">' + iniziali + lt + '/div>';
     let muteHtml = '';
