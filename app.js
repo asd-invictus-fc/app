@@ -935,6 +935,7 @@ async function registraCartaceoAdmin(nomeAtleta, tipoModulo) {
     renderLiberatorie();
   }
 }
+
 function apriFormModulo(nomeAtleta, tipoModulo) {
   const atleta = appData.atleti.find(a => a.nome === nomeAtleta);
   if (!atleta) return;
@@ -948,11 +949,9 @@ function apriFormModulo(nomeAtleta, tipoModulo) {
   const partiNomeAtleta = atleta.nome.split(' ');
   const cognomeMin = datiPrec.cognomeMinore || partiNomeAtleta.at(0) || '';
   const nomeMin = datiPrec.nomeMinore || partiNomeAtleta.slice(1).join(' ') || '';
-
   const partiGen1 = (atleta.genitore1 || '').split(' ');
   const cognomeG1 = datiPrec.cognomeGen1 || partiGen1.at(0) || '';
   const nomeG1 = datiPrec.nomeGen1 || partiGen1.slice(1).join(' ') || '';
-
   const partiGen2 = (atleta.genitore2 || '').split(' ');
   const cognomeG2 = datiPrec.cognomeGen2 || partiGen2.at(0) || '';
   const nomeG2 = datiPrec.nomeGen2 || partiGen2.slice(1).join(' ') || '';
@@ -960,71 +959,86 @@ function apriFormModulo(nomeAtleta, tipoModulo) {
   const titolo = tipoModulo === 'TRASPORTO' ? '🚌 Autorizzazione al Trasporto' : '📸 Liberatoria Foto e Video';
   const box = document.getElementById('boxCompilazioneModulo');
 
+  let extraGen1 = '';
   let campiSpecifici = '';
   if (tipoModulo === 'TRASPORTO') {
-    campiSpecifici = lt + 'div style="margin:10px 0; padding:10px; background:#fff7ed; border-radius:8px; border:1px solid #fed7aa;">' +
-      lt + 'strong style="font-size:0.85rem; display:block; margin-bottom:6px;">Modalità di trasporto autorizzate:' + lt + '/strong>' +
-      lt + 'label style="display:block; margin-bottom:5px; font-size:0.85rem;">' + lt + 'input type="checkbox" id="fChkPulmino" ' + (datiPrec.chkPulmino !== false ? 'checked' : '') + '> Pulmino/mezzo messo a disposizione dalla Società' + lt + '/label>' +
-      lt + 'label style="display:block; margin-bottom:5px; font-size:0.85rem;">' + lt + 'input type="checkbox" id="fChkAutoStaff" ' + (datiPrec.chkAutoStaff !== false ? 'checked' : '') + '> Automobili private di dirigenti, tecnici o collaboratori' + lt + '/label>' +
-      lt + 'label style="display:block; font-size:0.85rem;">' + lt + 'input type="checkbox" id="fChkAutoGen" ' + (datiPrec.chkAutoGenitori ? 'checked' : '') + '> Automobili private di genitori di altri atleti tesserati' + lt + '/label>' +
-    lt + '/div>' +
-    lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-      lt + 'input type="text" id="fProvNascG1" class="input" placeholder="Prov. nascita Genitore (es. FM)" value="' + (datiPrec.provNascitaGen1 || '') + '">' +
-      lt + 'input type="text" id="fProvResG1" class="input" placeholder="Prov. residenza Genitore (es. FM)" value="' + (datiPrec.provResGen1 || '') + '">' +
-    lt + '/div>' +
-    lt + 'input type="text" id="fCivicoG1" class="input" placeholder="Numero civico residenza" value="' + (datiPrec.civicoGen1 || '') + '">';
+    extraGen1 = '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">' +
+      '<input type="text" id="fProvNascG1" class="input" placeholder="Prov. nasc. (FM)" value="' + (datiPrec.provNascitaGen1 || '') + '">' +
+      '<input type="text" id="fProvResG1" class="input" placeholder="Prov. res. (FM)" value="' + (datiPrec.provResGen1 || '') + '">' +
+      '<input type="text" id="fCivicoG1" class="input" placeholder="N. civico" value="' + (datiPrec.civicoGen1 || '') + '">' +
+    '</div>';
+    campiSpecifici = '<div style="margin:10px 0; padding:10px; background:#fff7ed; border-radius:8px; border:1px solid #fed7aa;">' +
+      '<strong style="font-size:0.85rem; display:block; margin-bottom:6px;">Modalità di trasporto autorizzate:</strong>' +
+      '<label style="display:block; margin-bottom:5px; font-size:0.85rem;"><input type="checkbox" id="fChkPulmino" ' + (datiPrec.chkPulmino !== false ? 'checked' : '') + '> Pulmino/mezzo della Società</label>' +
+      '<label style="display:block; margin-bottom:5px; font-size:0.85rem;"><input type="checkbox" id="fChkAutoStaff" ' + (datiPrec.chkAutoStaff !== false ? 'checked' : '') + '> Auto private di dirigenti o allenatori</label>' +
+      '<label style="display:block; font-size:0.85rem;"><input type="checkbox" id="fChkAutoGen" ' + (datiPrec.chkAutoGenitori ? 'checked' : '') + '> Auto private di genitori di altri atleti</label>' +
+    '</div>';
   } else {
-    campiSpecifici = lt + 'p style="font-size:0.8rem; color:var(--muted); margin:8px 0;">Se il minore ha già compiuto ' + lt + 'strong>14 anni' + lt + '/strong>, inserire qui sotto il suo nome e cognome per conferma consenso:' + lt + '/p>' +
-      lt + 'input type="text" id="fFirmaMin14" class="input" placeholder="Nome e Cognome minore (solo se ≥ 14 anni)" value="' + (datiPrec.firmaMinore14 || '') + '">';
+    campiSpecifici = '<p style="font-size:0.8rem; color:var(--muted); margin:8px 0;">Se il minore ha già compiuto <strong>14 anni</strong>, inserire il suo nome e cognome per conferma consenso:</p>' +
+      '<input type="text" id="fFirmaMin14" class="input" placeholder="Nome e Cognome minore (solo se ≥ 14 anni)" value="' + (datiPrec.firmaMinore14 || '') + '">';
   }
-  box.innerHTML = lt + 'div class="card" style="border-left:5px solid #16a34a; margin-top:16px;">' +
-    lt + 'h3 style="margin-top:0;">' + titolo + ' — ' + atleta.nome + lt + '/h3>' +
-    lt + 'p style="font-size:0.82rem; color:var(--muted);">Verifica i dati precompilati dall\'anagrafica, completa eventuali campi mancanti e conferma la firma digitale (' + appData.utente.email + ').' + lt + '/p>' +
-    lt + 'div class="info-label">Dati Atleta Minorenne' + lt + '/div>' +
-    lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-      lt + 'input type="text" id="fNomeMin" class="input" placeholder="Nome Minore" value="' + nomeMin + '">' +
-      lt + 'input type="text" id="fCognomeMin" class="input" placeholder="Cognome Minore" value="' + cognomeMin + '">' +
-    lt + '/div>' +
-    lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-      lt + 'input type="text" id="fLuogoNascMin" class="input" placeholder="Luogo nascita Minore" value="' + (datiPrec.luogoNascitaMinore || atleta.luogoNascita || '') + '">' +
-      lt + 'input type="text" id="fDataNascMin" class="input" placeholder="Data nascita Minore" value="' + (datiPrec.dataNascitaMinore || atleta.dataNascita || '') + '">' +
-    lt + '/div>' +
-    lt + 'input type="text" id="fComuneResMin" class="input" placeholder="Comune e Via residenza Minore" value="' + (datiPrec.comuneResMinore || atleta.indirizzo || '') + '">' +
-    lt + 'div class="info-label" style="margin-top:10px;">Dati 1° Genitore / Tutore' + lt + '/div>' +
-    lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-      lt + 'input type="text" id="fNomeG1" class="input" placeholder="Nome 1° Genitore" value="' + nomeG1 + '">' +
-      lt + 'input type="text" id="fCognomeG1" class="input" placeholder="Cognome 1° Genitore" value="' + cognomeG1 + '">' +
-    lt + '/div>' +
-    lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-      lt + 'input type="text" id="fLuogoNascG1" class="input" placeholder="Luogo nascita 1° Genitore *" value="' + (datiPrec.luogoNascitaGen1 || '') + '">' +
-      lt + 'input type="text" id="fDataNascG1" class="input" placeholder="Data nascita 1° Genitore *" value="' + (datiPrec.dataNascitaGen1 || '') + '">' +
-    lt + '/div>' +
-    lt + 'input type="text" id="fResG1" class="input" placeholder="Comune e Via residenza 1° Genitore *" value="' + (datiPrec.comuneResGen1 || atleta.indirizzo || '') + '">' +
+
+  const chkGenUnico = atleta.genitore2 ? (
+    '<div style="margin:10px 0; padding:10px; background:#f3f4f6; border-radius:8px;">' +
+      '<label style="font-size:0.83rem; font-weight:600; display:flex; align-items:flex-start; gap:8px;">' +
+        '<input type="checkbox" id="fSoloUnGenitore" style="margin-top:3px;" ' + (datiPrec.soloUnGenitore ? 'checked' : '') + '>' +
+        '<span>Dichiaro di firmare come genitore unico / affidatario esclusivo (non è richiesta la 2ª firma).</span>' +
+      '</label>' +
+    '</div>'
+  ) : '';
+
+  box.innerHTML = '<div class="card" style="border-left:5px solid #16a34a; margin-top:16px;">' +
+    '<h3 style="margin-top:0;">' + titolo + ' — ' + atleta.nome + '</h3>' +
+    '<p style="font-size:0.82rem; color:var(--muted);">Verifica i dati precompilati, integra quelli mancanti e firma con il tuo account verificato OTP (' + appData.utente.email + ').</p>' +
+    '<div class="info-label">1. Dati Atleta Minorenne</div>' +
+    '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+      '<input type="text" id="fNomeMin" class="input" placeholder="Nome Minore" value="' + nomeMin + '">' +
+      '<input type="text" id="fCognomeMin" class="input" placeholder="Cognome Minore" value="' + cognomeMin + '">' +
+    '</div>' +
+    '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+      '<input type="text" id="fLuogoNascMin" class="input" placeholder="Luogo nascita Minore" value="' + (datiPrec.luogoNascitaMinore || atleta.luogoNascita || '') + '">' +
+      '<input type="text" id="fDataNascMin" class="input" placeholder="Data nascita (GG/MM/AAAA)" value="' + (datiPrec.dataNascitaMinore || atleta.dataNascita || '') + '">' +
+    '</div>' +
+    '<input type="text" id="fComuneResMin" class="input" placeholder="Comune e Via residenza Minore" value="' + (datiPrec.comuneResMinore || atleta.indirizzo || '') + '">' +
+    '<div class="info-label" style="margin-top:12px;">2. Dati 1° Genitore / Tutore</div>' +
+    '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+      '<input type="text" id="fNomeG1" class="input" placeholder="Nome 1° Genitore" value="' + nomeG1 + '">' +
+      '<input type="text" id="fCognomeG1" class="input" placeholder="Cognome 1° Genitore" value="' + cognomeG1 + '">' +
+    '</div>' +
+    '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+      '<input type="text" id="fLuogoNascG1" class="input" placeholder="Luogo nascita *" value="' + (datiPrec.luogoNascitaGen1 || '') + '">' +
+      '<input type="text" id="fDataNascG1" class="input" placeholder="Data nascita (GG/MM/AAAA) *" value="' + (datiPrec.dataNascitaGen1 || '') + '">' +
+    '</div>' +
+    '<input type="text" id="fResG1" class="input" placeholder="Comune e Via residenza *" value="' + (datiPrec.comuneResGen1 || atleta.indirizzo || '') + '">' +
+    extraGen1 +
     (atleta.genitore2 ? (
-      lt + 'div class="info-label" style="margin-top:10px;">Dati 2° Genitore / Tutore (' + atleta.genitore2 + ')' + lt + '/div>' +
-      lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-        lt + 'input type="text" id="fNomeG2" class="input" placeholder="Nome 2° Genitore" value="' + nomeG2 + '">' +
-        lt + 'input type="text" id="fCognomeG2" class="input" placeholder="Cognome 2° Genitore" value="' + cognomeG2 + '">' +
-      lt + '/div>' +
-      lt + 'div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-        lt + 'input type="text" id="fLuogoNascG2" class="input" placeholder="Luogo nascita 2° Genitore" value="' + (datiPrec.luogoNascitaGen2 || '') + '">' +
-        lt + 'input type="text" id="fDataNascG2" class="input" placeholder="Data nascita 2° Genitore" value="' + (datiPrec.dataNascitaGen2 || '') + '">' +
-      lt + '/div>'
+      '<div class="info-label" style="margin-top:12px;">3. Dati 2° Genitore / Tutore (' + atleta.genitore2 + ')</div>' +
+      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+        '<input type="text" id="fNomeG2" class="input" placeholder="Nome 2° Genitore" value="' + nomeG2 + '">' +
+        '<input type="text" id="fCognomeG2" class="input" placeholder="Cognome 2° Genitore" value="' + cognomeG2 + '">' +
+      '</div>' +
+      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+        '<input type="text" id="fLuogoNascG2" class="input" placeholder="Luogo nascita 2° Genitore" value="' + (datiPrec.luogoNascitaGen2 || '') + '">' +
+        '<input type="text" id="fDataNascG2" class="input" placeholder="Data nascita (GG/MM/AAAA)" value="' + (datiPrec.dataNascitaGen2 || '') + '">' +
+      '</div>'
     ) : '') +
     campiSpecifici +
-    lt + '<div style="margin-top:12px; display:flex; gap:8px;">' +
-      lt + '<button type="button" id="btnFirmaLib" class="btn" style="background:#16a34a;" onclick="inviaFirmaLiberatoria(\'' + atleta.nome.replace(/'/g, "\\'") + '\', \'' + tipoModulo + '\')">✍️ Conferma e Firma con OTP' + lt + '/button>' +
-      lt + '<button type="button" class="btn-secondary" style="width:auto; margin-top:6px;" onclick="document.getElementById(\'boxCompilazioneModulo\').innerHTML=\'\'">Annulla' + lt + '/button>' +
-    lt + '</div>' +
-    lt + '<div id="esitoFirmaLib" style="margin-top:10px;">' + lt + '/div>' +
-  lt + '</div>';
+    chkGenUnico +
+    '<div style="margin-top:12px; display:flex; gap:8px;">' +
+      '<button type="button" id="btnFirmaLib" class="btn" style="background:#16a34a;" onclick="inviaFirmaLiberatoria(\'' + atleta.nome.replace(/'/g, "\\'") + '\', \'' + tipoModulo + '\')">✍️ Conferma e Firma con OTP</button>' +
+      '<button type="button" class="btn-secondary" style="width:auto; margin-top:6px;" onclick="document.getElementById(\'boxCompilazioneModulo\').innerHTML=\'\'">Annulla</button>' +
+    '</div>' +
+    '<div id="esitoFirmaLib" style="margin-top:10px;"></div>' +
+  '</div>';
   box.scrollIntoView({ behavior: 'smooth' });
 }
+
 async function inviaFirmaLiberatoria(nomeAtleta, tipoModulo) {
   const atleta = appData.atleti.find(a => a.nome === nomeAtleta);
   const btn = document.getElementById('btnFirmaLib');
   const esito = document.getElementById('esitoFirmaLib');
   const form = {
+    soloUnGenitore: document.getElementById('fSoloUnGenitore') ? document.getElementById('fSoloUnGenitore').checked : false,
     nomeMinore: document.getElementById('fNomeMin').value.trim(),
     cognomeMinore: document.getElementById('fCognomeMin').value.trim(),
     luogoNascitaMinore: document.getElementById('fLuogoNascMin').value.trim(),
@@ -1058,7 +1072,7 @@ async function inviaFirmaLiberatoria(nomeAtleta, tipoModulo) {
     form.firmaMinore14 = document.getElementById('fFirmaMin14').value.trim();
   }
   btn.disabled = true;
-  btn.textContent = "Generazione firma in corso...";
+  btn.textContent = "Generazione PDF firmato...";
   esito.innerHTML = "";
   const email = localStorage.getItem('invictus_email');
   const token = localStorage.getItem('invictus_token');
@@ -1066,14 +1080,14 @@ async function inviaFirmaLiberatoria(nomeAtleta, tipoModulo) {
     const res = await chiamaServer({ azione: "firmaLiberatoriaOTP", email: email, token: token, nomeAtleta: nomeAtleta, tipoModulo: tipoModulo, form: form });
     btn.disabled = false;
     btn.textContent = "✍️ Conferma e Firma con OTP";
-    if (!res.success) { esito.innerHTML = lt + 'div class="error">' + res.message + lt + '/div>'; return; }
-    esito.innerHTML = lt + 'div class="info-msg">✅ ' + res.message + lt + '/div>';
+    if (!res.success) { esito.innerHTML = '<div class="error">' + res.message + '</div>'; return; }
+    esito.innerHTML = '<div class="info-msg">✅ ' + res.message + '</div>';
     await accediConToken(email, token, true);
     renderLiberatorie();
   } catch (e) {
     btn.disabled = false;
     btn.textContent = "✍️ Conferma e Firma con OTP";
-    esito.innerHTML = lt + 'div class="error">Errore di connessione. Riprova.' + lt + '/div>';
+    esito.innerHTML = '<div class="error">Errore di connessione. Riprova.</div>';
   }
 }
 
