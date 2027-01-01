@@ -66,9 +66,19 @@ function gestisciInstallazione() {
 }
 
 window.onload = function() {
-  new Array('Pulcini', 'Esordienti', 'Giovanissimi', 'Allievi').forEach(cat => {
-    const el = document.getElementById('lbl' + cat);
-    if (el) el.textContent = '(' + MAPPA_CATEGORIE[cat].map(a => a.slice(-2)).join('-') + ')';
+  history.replaceState({ vista: 'home' }, '', '#home');
+  window.addEventListener('popstate', function(event) {
+    const boxModulo = document.getElementById('boxCompilazioneModulo');
+    if (boxModulo && boxModulo.innerHTML.trim() !== '') {
+      boxModulo.innerHTML = '';
+      history.pushState({ vista: 'liberatorie' }, '', '#liberatorie');
+      return;
+    }
+    if (!event.state || event.state.vista === 'home') {
+      vaiAHome(true);
+    } else {
+      apriSezione(event.state.vista, true);
+    }
   });
 
   if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
@@ -107,11 +117,14 @@ function nascondiTutteLeViste() {
   });
 }
 
-function vaiAHome() {
+function vaiAHome(daCronologia) {
   nascondiTutteLeViste();
   document.body.classList.add('home-mode');
   document.getElementById('topHeader').classList.add('hidden');
   document.getElementById('viewHome').classList.remove('hidden');
+  if (!daCronologia && (!history.state || history.state.vista !== 'home')) {
+    history.pushState({ vista: 'home' }, '', '#home');
+  }
 }
 
 function apriSezione(sezione) {
