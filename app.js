@@ -2,7 +2,7 @@ const sl = String.fromCharCode(47);
 const lt = String.fromCharCode(60);
 const hostScript = "script.google" + ".com";
 const API_URL = "https:" + sl + sl + hostScript + sl + "macros" + sl + "s" + sl + "AKfycbwM-xYOK3Dd8qm7GRziP5lGgC8LOm1QuXZiqxJoW5AeEunMqy1em6tu0V3DPsb-89Az" + sl + "exec";
-const CLIENT_VERSION = "2.7";
+const CLIENT_VERSION = "2.8";
 
 let appData = null;
 let publicData = null;
@@ -66,18 +66,21 @@ function gestisciInstallazione() {
 }
 
 window.onload = function() {
-  history.replaceState({ vista: 'home' }, '', '#home');
-  window.addEventListener('popstate', function(event) {
-    const boxModulo = document.getElementById('boxCompilazioneModulo');
-    if (boxModulo && boxModulo.innerHTML.trim() !== '') {
-      boxModulo.innerHTML = '';
-      history.pushState({ vista: 'liberatorie' }, '', '#liberatorie');
-      return;
-    }
-    const vistaHomeNascosta = document.getElementById('viewHome').classList.contains('hidden');
-    if (vistaHomeNascosta) {
+  if (window.location.hash && window.location.hash !== '#home') {
+    history.replaceState(null, '', window.location.pathname);
+  }
+  window.addEventListener('hashchange', function() {
+    const h = window.location.hash.replace('#', '');
+    if (!h || h === 'home') {
       vaiAHome(true);
+    } else {
+      apriSezione(h, true);
     }
+  });
+
+  new Array('Pulcini', 'Esordienti', 'Giovanissimi', 'Allievi').forEach(cat => {
+    const el = document.getElementById('lbl' + cat);
+    if (el) el.textContent = '(' + MAPPA_CATEGORIE[cat].map(a => a.slice(-2)).join('-') + ')';
   });
 
   if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
@@ -118,16 +121,21 @@ function nascondiTutteLeViste() {
 }
 
 function vaiAHome(daCronologia) {
+  if (!daCronologia && window.location.hash && window.location.hash !== '#home') {
+    history.back();
+    return;
+  }
   nascondiTutteLeViste();
   document.body.classList.add('home-mode');
   document.getElementById('topHeader').classList.add('hidden');
   document.getElementById('viewHome').classList.remove('hidden');
-  if (!daCronologia && (!history.state || history.state.vista !== 'home')) {
-    history.pushState({ vista: 'home' }, '', '#home');
-  }
 }
 
-function apriSezione(sezione) {
+function apriSezione(sezione, daCronologia) {
+  if (!daCronologia && window.location.hash !== '#' + sezione) {
+    window.location.hash = sezione;
+    return;
+  }
   nascondiTutteLeViste();
   document.body.classList.remove('home-mode');
   document.getElementById('topHeader').classList.remove('hidden');
