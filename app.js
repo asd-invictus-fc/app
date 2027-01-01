@@ -740,9 +740,8 @@ function renderLiberatorie() {
     return;
   }
 
-  const hostDocs = "docs.google" + ".com";
-  const urlPdfTrasporto = "https:" + sl + sl + hostDocs + sl + "document" + sl + "d" + sl + "1ppF1Dnhx1w0dvzwshiIV27Amdw9flvA66-dWbBs0UcU" + sl + "export?format=pdf";
-  const urlPdfFotoVideo = "https:" + sl + sl + hostDocs + sl + "document" + sl + "d" + sl + "19ZibBPeqLwFqQpQ310t0X5HH2VLJWWMD3Cy0U_VWyDo" + sl + "export?format=pdf";
+  const urlPdfTrasporto = "Modulo_Trasporto.pdf";
+  const urlPdfFotoVideo = "Modulo_Foto_Video.pdf";
 
   let html = lt + 'div class="user-bar">' +
     lt + 'div>Utente: ' + lt + 'strong>' + appData.utente.nome + lt + '/strong>' + lt + '/div>' +
