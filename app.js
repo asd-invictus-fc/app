@@ -2,7 +2,7 @@ const sl = String.fromCharCode(47);
 const lt = String.fromCharCode(60);
 const hostScript = "script.google" + ".com";
 const API_URL = "https:" + sl + sl + hostScript + sl + "macros" + sl + "s" + sl + "AKfycbwM-xYOK3Dd8qm7GRziP5lGgC8LOm1QuXZiqxJoW5AeEunMqy1em6tu0V3DPsb-89Az" + sl + "exec";
-const CLIENT_VERSION = "2.4";
+const CLIENT_VERSION = "2.5";
 
 let appData = null;
 let publicData = null;
@@ -752,8 +752,8 @@ function renderLiberatorie() {
     lt + 'div style="font-weight:700; font-size:0.92rem; margin-bottom:4px;">🖨️ Preferisci compilare i moduli su carta?' + lt + '/div>' +
     lt + 'p style="font-size:0.82rem; color:var(--muted); margin:0 0 10px 0;">Scarica i moduli in bianco, stampali, firmali e inviali scansionati in PDF alla segreteria tramite la sezione Comunicazioni.' + lt + '/p>' +
     lt + 'div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-      lt + 'a href="' + urlPdfTrasporto + '" target="_blank" class="doc-link" style="background:#fff;">📥 Scarica Modulo Trasporto (PDF)' + lt + '/a>' +
-      lt + 'a href="' + urlPdfFotoVideo + '" target="_blank" class="doc-link" style="background:#fff;">📥 Scarica Modulo Foto/Video (PDF)' + lt + '/a>' +
+      lt + 'button type="button" class="doc-link" style="background:#fff; cursor:pointer;" onclick="scaricaModuloPDF(\'' + urlPdfTrasporto + '\', \'Modulo_Trasporto_Invictus.pdf\')">📥 Scarica Modulo Trasporto (PDF)' + lt + '/button>' +
+      lt + 'button type="button" class="doc-link" style="background:#fff; cursor:pointer;" onclick="scaricaModuloPDF(\'' + urlPdfFotoVideo + '\', \'Modulo_Foto_Video_Invictus.pdf\')">📥 Scarica Modulo Foto/Video (PDF)' + lt + '/button>' +
       lt + 'button type="button" class="btn-nav" onclick="apriSezione(\'comunicazioni\')">✉️ Invia PDF in Segreteria' + lt + '/button>' +
     lt + '/div>' +
   lt + '/div>';
@@ -826,6 +826,44 @@ function renderLiberatorie() {
 
   html += lt + 'div id="boxCompilazioneModulo">' + lt + '/div>';
   container.innerHTML = html;
+}
+
+async function scaricaModuloPDF(urlFile, nomeSalvataggio) {
+  const boxEsito = document.getElementById('esitoDownloadModuli');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    window.open(urlFile, '_blank');
+    if (boxEsito) {
+      boxEsito.innerHTML = '<div class="info-msg" style="margin:0;">📄 Modulo aperto in Safari: tocca <strong>Condividi</strong> (quadrato con freccia in alto) → <strong>"Salva su File"</strong> o <strong>"Stampa"</strong>.</div>';
+    }
+    return;
+  }
+
+  if (boxEsito) {
+    boxEsito.innerHTML = '<div class="info-msg" style="margin:0;">⏳ Download in corso di <strong>' + nomeSalvataggio + '</strong>...</div>';
+  }
+  try {
+    const resp = await fetch(urlFile);
+    const blob = await resp.blob();
+    const blobUrl = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = nomeSalvataggio;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => window.URL.revokeObjectURL(blobUrl), 5000);
+
+    if (boxEsito) {
+      boxEsito.innerHTML = '<div class="info-msg" style="margin:0;">✅ File <strong>' + nomeSalvataggio + '</strong> scaricato! Controlla la cartella <strong>Download</strong> del tuo dispositivo.</div>';
+    }
+  } catch (e) {
+    window.open(urlFile, '_blank');
+    if (boxEsito) {
+      boxEsito.innerHTML = '<div class="info-msg" style="margin:0;">📄 Modulo aperto: usa il menu del browser per salvarlo o stamparlo.</div>';
+    }
+  }
 }
 
 function aggiornaFiltriLib() {
