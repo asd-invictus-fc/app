@@ -2,7 +2,7 @@ const sl = String.fromCharCode(47);
 const lt = String.fromCharCode(60);
 const hostScript = "script.google" + ".com";
 const API_URL = "https:" + sl + sl + hostScript + sl + "macros" + sl + "s" + sl + "AKfycbwM-xYOK3Dd8qm7GRziP5lGgC8LOm1QuXZiqxJoW5AeEunMqy1em6tu0V3DPsb-89Az" + sl + "exec";
-const CLIENT_VERSION = "2.3";
+const CLIENT_VERSION = "2.4";
 
 let appData = null;
 let publicData = null;
