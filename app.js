@@ -2,7 +2,7 @@ const sl = String.fromCharCode(47);
 const lt = String.fromCharCode(60);
 const hostScript = "script.google" + ".com";
 const API_URL = "https:" + sl + sl + hostScript + sl + "macros" + sl + "s" + sl + "AKfycbwM-xYOK3Dd8qm7GRziP5lGgC8LOm1QuXZiqxJoW5AeEunMqy1em6tu0V3DPsb-89Az" + sl + "exec";
-const CLIENT_VERSION = "2.6";
+const CLIENT_VERSION = "2.7";
 
 let appData = null;
 let publicData = null;
@@ -74,10 +74,9 @@ window.onload = function() {
       history.pushState({ vista: 'liberatorie' }, '', '#liberatorie');
       return;
     }
-    if (!event.state || event.state.vista === 'home') {
+    const vistaHomeNascosta = document.getElementById('viewHome').classList.contains('hidden');
+    if (vistaHomeNascosta) {
       vaiAHome(true);
-    } else {
-      apriSezione(event.state.vista, true);
     }
   });
 
@@ -158,23 +157,23 @@ function renderCalendari() {
   if (esito) esito.innerHTML = "";
 
   if (!publicData || !publicData.calendari) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Caricamento categorie in corso...' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Caricamento categorie in corso...</p>';
     return;
   }
   if (publicData.calendari.length === 0) {
-    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun campionato configurato al momento.' + lt + '/p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--muted);">Nessun campionato configurato al momento.</p>';
     return;
   }
 
-  container.innerHTML = lt + '<div class="menu-grid" style="margin:0 auto;">' +
+  container.innerHTML = '<div class="menu-grid" style="margin:0 auto;">' +
     publicData.calendari.map((c, idx) =>
-      lt + '<button type="button" class="menu-btn" style="padding:16px 10px;" onclick="apriCalendarioCategoria(' + idx + ')">' +
-        lt + '<span class="menu-icon">📅</span>' +
-        lt + '<span class="menu-label">' + c.categoria + lt + '/span>' +
-        lt + '<span class="menu-sub">' + (c.files && c.files.length > 0 ? 'Visualizza Calendario' : 'In attesa') + lt + '/span>' +
-      lt + '</button>'
+      '<button type="button" class="menu-btn" style="padding:14px 10px; min-height:92px;" onclick="apriCalendarioCategoria(' + idx + ')">' +
+        '<span class="menu-icon" style="font-size:1.45rem;">📅</span>' +
+        '<span class="menu-label" style="font-size:0.9rem;">' + c.categoria + '</span>' +
+        '<span class="menu-sub">' + (c.files && c.files.length > 0 ? 'Visualizza Calendario' : 'In attesa') + '</span>' +
+      '</button>'
     ).join('') +
-  lt + '</div>';
+  '</div>';
 }
 
 function apriCalendarioCategoria(idx) {
@@ -183,10 +182,10 @@ function apriCalendarioCategoria(idx) {
   const item = publicData.calendari.at(idx);
 
   if (!item.files || item.files.length === 0) {
-    esito.innerHTML = lt + '<div class="card" style="background:#fef3c7; border:1px solid #fde68a; border-left:5px solid #d97706; text-align:center;">' +
-      lt + '<strong style="color:#92400e; font-size:0.95rem;">⚠️ ' + item.categoria + lt + '/strong>' +
-      lt + '<p style="margin:6px 0 0 0; color:#92400e; font-size:0.88rem;">Campionato con Calendario ancora non disponibile.' + lt + '/p>' +
-    lt + '</div>';
+    esito.innerHTML = '<div class="card" style="background:#fef3c7; border:1px solid #fde68a; border-left:5px solid #d97706; text-align:center;">' +
+      '<strong style="color:#92400e; font-size:0.95rem;">⚠️ ' + item.categoria + '</strong>' +
+      '<p style="margin:6px 0 0 0; color:#92400e; font-size:0.88rem;">Campionato con Calendario ancora non disponibile.</p>' +
+    '</div>';
     esito.scrollIntoView({ behavior: 'smooth' });
     return;
   }
@@ -194,18 +193,18 @@ function apriCalendarioCategoria(idx) {
   if (item.files.length === 1) {
     const f = item.files.at(0);
     window.open(f.url, '_blank');
-    esito.innerHTML = lt + '<div class="card" style="border-left:5px solid #16a34a;">' +
-      lt + '<strong style="font-size:0.95rem;">📅 ' + item.categoria + lt + '/strong>' +
-      lt + '<p style="font-size:0.82rem; color:var(--muted); margin:4px 0 10px 0;">Se il calendario non si è aperto automaticamente, toccalo qui sotto:</p>' +
-      lt + '<a href="' + f.url + '" target="_blank" class="doc-link">📄 Apri ' + f.nome + ' (PDF)' + lt + '</a>' +
-    lt + '</div>';
+    esito.innerHTML = '<div class="card" style="border-left:5px solid #16a34a;">' +
+      '<strong style="font-size:0.95rem;">📅 ' + item.categoria + '</strong>' +
+      '<p style="font-size:0.82rem; color:var(--muted); margin:4px 0 10px 0;">Se il calendario non si è aperto automaticamente, toccalo qui sotto:</p>' +
+      '<a href="' + f.url + '" target="_blank" class="doc-link">📄 Apri ' + f.nome + ' (PDF)</a>' +
+    '</div>';
   } else {
-    esito.innerHTML = lt + '<div class="card" style="border-left:5px solid #16a34a;">' +
-      lt + '<strong style="font-size:0.95rem;">📅 Calendari disponibili — ' + item.categoria + lt + '/strong>' +
-      lt + '<div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">' +
-        item.files.map(f => lt + '<a href="' + f.url + '" target="_blank" class="doc-link">📄 ' + f.nome + lt + '</a>').join('') +
-      lt + '</div>' +
-    lt + '</div>';
+    esito.innerHTML = '<div class="card" style="border-left:5px solid #16a34a;">' +
+      '<strong style="font-size:0.95rem;">📅 Calendari disponibili — ' + item.categoria + '</strong>' +
+      '<div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">' +
+        item.files.map(f => '<a href="' + f.url + '" target="_blank" class="doc-link">📄 ' + f.nome + '</a>').join('') +
+      '</div>' +
+    '</div>';
   }
   esito.scrollIntoView({ behavior: 'smooth' });
 }
