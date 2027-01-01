@@ -107,12 +107,13 @@ async function caricaDatiPubblici() {
       localStorage.setItem('invictus_public_cache', JSON.stringify(res));
       if (!document.getElementById('viewOrganigramma').classList.contains('hidden')) renderOrganigramma();
       if (!document.getElementById('viewCategorie').classList.contains('hidden')) renderCategorie();
+      if (!document.getElementById('viewCalendari').classList.contains('hidden')) renderCalendari();
     }
   } catch (e) {}
 }
 
 function nascondiTutteLeViste() {
-  new Array('viewHome', 'viewOrganigramma', 'viewCategorie', 'viewComunicazioni', 'viewCostruzione', 'viewLogin', 'viewApp', 'viewLiberatorie').forEach(id => {
+  new Array('viewHome', 'viewOrganigramma', 'viewCategorie', 'viewComunicazioni', 'viewCalendari', 'viewLogin', 'viewApp', 'viewLiberatorie').forEach(id => {
     document.getElementById(id).classList.add('hidden');
   });
 }
@@ -141,14 +142,74 @@ function apriSezione(sezione) {
     selezionaCategoria(categoriaAttiva);
   } else if (sezione === 'comunicazioni') {
     document.getElementById('viewComunicazioni').classList.remove('hidden');
-  } else if (sezione === 'costruzione2') {
-    document.getElementById('viewCostruzione').classList.remove('hidden');
+  } else if (sezione === 'calendari') {
+    document.getElementById('viewCalendari').classList.remove('hidden');
+    renderCalendari();
   } else if (sezione === 'anagrafica') {
     apriAreaRiservata('anagrafica');
   } else if (sezione === 'liberatorie') {
     apriAreaRiservata('liberatorie');
   }
 }
+
+function renderCalendari() {
+  const container = document.getElementById('listaCalendari');
+  const esito = document.getElementById('esitoCalendario');
+  if (esito) esito.innerHTML = "";
+
+  if (!publicData || !publicData.calendari) {
+    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Caricamento categorie in corso...' + lt + '/p>';
+    return;
+  }
+  if (publicData.calendari.length === 0) {
+    container.innerHTML = lt + 'p style="text-align:center; color:var(--muted);">Nessun campionato configurato al momento.' + lt + '/p>';
+    return;
+  }
+
+  container.innerHTML = lt + '<div class="menu-grid" style="margin:0 auto;">' +
+    publicData.calendari.map((c, idx) =>
+      lt + '<button type="button" class="menu-btn" style="padding:16px 10px;" onclick="apriCalendarioCategoria(' + idx + ')">' +
+        lt + '<span class="menu-icon">📅</span>' +
+        lt + '<span class="menu-label">' + c.categoria + lt + '/span>' +
+        lt + '<span class="menu-sub">' + (c.files && c.files.length > 0 ? 'Visualizza Calendario' : 'In attesa') + lt + '/span>' +
+      lt + '</button>'
+    ).join('') +
+  lt + '</div>';
+}
+
+function apriCalendarioCategoria(idx) {
+  const esito = document.getElementById('esitoCalendario');
+  if (!publicData || !publicData.calendari || !publicData.calendari.at(idx)) return;
+  const item = publicData.calendari.at(idx);
+
+  if (!item.files || item.files.length === 0) {
+    esito.innerHTML = lt + '<div class="card" style="background:#fef3c7; border:1px solid #fde68a; border-left:5px solid #d97706; text-align:center;">' +
+      lt + '<strong style="color:#92400e; font-size:0.95rem;">⚠️ ' + item.categoria + lt + '/strong>' +
+      lt + '<p style="margin:6px 0 0 0; color:#92400e; font-size:0.88rem;">Campionato con Calendario ancora non disponibile.' + lt + '/p>' +
+    lt + '</div>';
+    esito.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  if (item.files.length === 1) {
+    const f = item.files.at(0);
+    window.open(f.url, '_blank');
+    esito.innerHTML = lt + '<div class="card" style="border-left:5px solid #16a34a;">' +
+      lt + '<strong style="font-size:0.95rem;">📅 ' + item.categoria + lt + '/strong>' +
+      lt + '<p style="font-size:0.82rem; color:var(--muted); margin:4px 0 10px 0;">Se il calendario non si è aperto automaticamente, toccalo qui sotto:</p>' +
+      lt + '<a href="' + f.url + '" target="_blank" class="doc-link">📄 Apri ' + f.nome + ' (PDF)' + lt + '</a>' +
+    lt + '</div>';
+  } else {
+    esito.innerHTML = lt + '<div class="card" style="border-left:5px solid #16a34a;">' +
+      lt + '<strong style="font-size:0.95rem;">📅 Calendari disponibili — ' + item.categoria + lt + '/strong>' +
+      lt + '<div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">' +
+        item.files.map(f => lt + '<a href="' + f.url + '" target="_blank" class="doc-link">📄 ' + f.nome + lt + '</a>').join('') +
+      lt + '</div>' +
+    lt + '</div>';
+  }
+  esito.scrollIntoView({ behavior: 'smooth' });
+}
+
 function renderOrganigramma() {
   const q = (document.getElementById('searchOrgInput').value || '').toLowerCase();
   document.getElementById('clearSearchOrg').classList.toggle('hidden', !q);
