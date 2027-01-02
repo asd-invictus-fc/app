@@ -17,6 +17,35 @@ function controllaVersioneApp(serverVersion) {
   }
 }
 
+function aggiornaBarraIdentita() {
+  const nome = (appData && appData.utente && appData.utente.nome) ? appData.utente.nome : '';
+  const headerEl = document.getElementById('headerUserName');
+  const homeEl = document.getElementById('homeUserBadge');
+  const verEl = document.getElementById('footerAppVersion');
+
+  if (verEl) verEl.textContent = 'Versione ' + CLIENT_VERSION;
+
+  if (headerEl) {
+    if (nome) {
+      headerEl.textContent = '👤 ' + nome;
+      headerEl.classList.remove('hidden');
+    } else {
+      headerEl.textContent = '';
+      headerEl.classList.add('hidden');
+    }
+  }
+
+  if (homeEl) {
+    if (nome) {
+      homeEl.textContent = '👤 Connesso come: ' + nome;
+      homeEl.classList.remove('hidden');
+    } else {
+      homeEl.textContent = '';
+      homeEl.classList.add('hidden');
+    }
+  }
+}
+
 async function eseguiUpgradeApp() {
   try {
     if ('serviceWorker' in navigator) {
