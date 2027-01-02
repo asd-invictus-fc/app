@@ -123,9 +123,10 @@
     <img src="logo_home.png" class="home-logo" alt="A.S.D. Invictus FC">
     <h1 class="home-title">A.S.D. <span>INVICTUS FC</span></h1>
     <p class="home-subtitle">Portale Ufficiale Settore Giovanile</p>
-        <div id="updateBanner" class="hidden" style="background:#fff7ed; border:2px solid #ff6600; color:#141414; padding:12px 16px; border-radius:12px; margin-bottom:18px; width:100%; max-width:520px; text-align:center;">
-      <div style="font-weight:bold; font-size:0.92rem; margin-bottom:6px;">🚀 È disponibile una nuova versione dell'App!</div>
-      <button type="button" class="btn" style="padding:9px; font-size:0.88rem; margin:0;" onclick="eseguiUpgradeApp()">Aggiorna ora</button>
+    <div id="homeUserBadge" class="home-user-pill hidden"></div>
+    <div id="updateBanner" class="hidden" style="background:#fff7ed; border:2px solid #ff6600; color:#141414; padding:12px 16px; border-radius:12px; margin-bottom:18px; width:100%; max-width:520px; text-align:center;">
+    <div style="font-weight:bold; font-size:0.92rem; margin-bottom:6px;">🚀 È disponibile una nuova versione dell'App!</div>
+    <button type="button" class="btn" style="padding:9px; font-size:0.88rem; margin:0;" onclick="eseguiUpgradeApp()">Aggiorna ora</button>
     </div>
 
     <div class="menu-grid">
@@ -306,6 +307,9 @@
     <h2 class="section-title">📝 Liberatorie & Autorizzazioni</h2>
     <div id="contenutoLiberatorie"></div>
   </div>
+    <footer class="app-footer">
+    © 2027 <strong>A.S.D. Invictus FC</strong> — Tutti i diritti riservati • <span id="footerAppVersion"></span>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>
