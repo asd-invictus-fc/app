@@ -121,6 +121,11 @@ window.onload = function() {
   if (cachedPub) {
     try { publicData = JSON.parse(cachedPub); } catch (e) {}
   }
+    const cachedUser = localStorage.getItem('invictus_cache');
+  if (cachedUser) {
+    try { appData = JSON.parse(cachedUser); } catch (e) {}
+  }
+  aggiornaBarraIdentita();
   caricaDatiPubblici();
 };
 
@@ -445,6 +450,7 @@ function apriAreaRiservata(dest) {
 function apriVistaAutenticata() {
   document.getElementById('viewLogin').classList.add('hidden');
   document.getElementById('btnLogout').classList.remove('hidden');
+    aggiornaBarraIdentita();
   if (destinazioneDopoLogin === "liberatorie") {
     document.getElementById('viewApp').classList.add('hidden');
     document.getElementById('viewLiberatorie').classList.remove('hidden');
@@ -601,6 +607,7 @@ function logout() {
   localStorage.removeItem('invictus_token');
   localStorage.removeItem('invictus_cache');
   appData = null;
+    aggiornaBarraIdentita();
   document.getElementById('viewApp').classList.add('hidden');
   document.getElementById('viewLiberatorie').classList.add('hidden');
   document.getElementById('btnLogout').classList.add('hidden');
